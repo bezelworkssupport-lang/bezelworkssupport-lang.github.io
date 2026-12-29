@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-bGhMj8TdAXTtxBE6fAyLwGZEDtzyk5ANoUSSW1MSrVI='">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>A workout for you</title>
+<meta name="description" content="Tap to see the exercises, weights and reps.">
+<meta property="og:title" content="A workout for you">
+<meta property="og:description" content="Tap to see the exercises, weights and reps.">
+<meta property="og:site_name" content="Hook Grip">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bezelworkssupport-lang.github.io/w/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../hook-grip.png">
+<link rel="apple-touch-icon" href="../hook-grip.png">
+<style>
+@font-face{font-family:"Bebas Neue";src:url(font.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--card:#f4f4f5;--line:#e1e1e5;--text:#0b0b0c;--sub:#5c5c65;--lime:#d4ff1f}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0c;--card:#17171a;--line:#2c2c31;--text:#fff;--sub:#a3a3ac}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{background:#0b0b0c;color:#fff;border-left:10px solid var(--lime)}
+header .wrap{padding-top:32px;padding-bottom:26px}
+h1,h2,.no,.what,.open{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1}
+h1{font-size:clamp(46px,13vw,76px);margin:0;text-wrap:balance}
+header p{margin:10px 0 0;color:#a3a3ac}
+main{padding-top:22px;padding-bottom:40px}
+.open{display:block;background:var(--lime);color:#0b0b0c;text-align:center;text-decoration:none;font-size:26px;padding:17px 20px 14px;border-radius:16px}
+.open:focus-visible{outline:3px solid #1f6fe5;outline-offset:3px}
+.get{color:var(--sub);margin:12px 0 24px;font-size:15px}
+.get a,footer a{color:inherit}
+section{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+h2{font-size:26px;margin:0}
+.note,.other{color:var(--sub);font-size:14px;margin:2px 0 0}
+.plan{color:var(--sub);white-space:nowrap}
+ul{list-style:none;margin:8px 0 0;padding:0}
+ul:empty{display:none}
+li{display:flex;align-items:baseline;gap:8px;padding:4px 0}
+.no{color:var(--sub);font-size:19px;width:28px;flex:none}
+.what{font-size:23px;flex:1}
+.pr{background:var(--lime);color:#0b0b0c;border-radius:6px;padding:2px 6px 0;font-size:17px;margin-left:8px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--sub);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="name">A workout for you</h1><p id="about">Turn on JavaScript to see it here, or open the link on the phone that has Hook Grip.</p></div></header>
+<main class="wrap"><a class="open" id="open" href="#" hidden>Open in Hook Grip</a><p class="get" id="get" hidden>Hook Grip is a free workout and food app, <a href="../">coming to iPhone and Android</a>.</p><div id="list"></div></main>
+<footer><div class="wrap">We never see the workouts people send. The workout is inside the link itself, and your browser doesn't send that part to our website.</div></footer>
+<script>(() => {
+const E = {};
+(() => { const {  } = E;
+/** Seconds as "1:05" or "1:02:03". */
+const clock = (s        ) => (s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}` : `${Math.floor(s / 60)}`) + `:${String(s % 60).padStart(2, "0")}`;
+
+Object.assign(E, { clock }); })();
+(() => { const {  } = E;
+/** The real names. The everyday ones are in PLAIN. You pick which you see in Settings: use NAMES (or useNames on a screen), not these, for anything people read. */
+const MUSCLES = {
+  chest: "Pectoralis major", lats: "Latissimus dorsi", upperBack: "Rhomboids and teres major", traps: "Trapezius", lowerBack: "Erector spinae",
+  frontDelts: "Anterior deltoid", sideDelts: "Lateral deltoid", rearDelts: "Posterior deltoid",
+  biceps: "Biceps brachii", triceps: "Triceps brachii", forearms: "Forearms",
+  abs: "Rectus abdominis", obliques: "Obliques", quads: "Quadriceps", hamstrings: "Hamstrings", glutes: "Glutes", calves: "Calves", adductors: "Adductors",
+  serratus: "Serratus anterior", tibialis: "Tibialis anterior",
+}         ;
+                                          
+/** What people call them. */
+const PLAIN                         = {
+  chest: "Chest", lats: "Lats", upperBack: "Upper back", traps: "Traps", lowerBack: "Lower back", frontDelts: "Front shoulders", sideDelts: "Side shoulders", rearDelts: "Rear shoulders",
+  biceps: "Biceps", triceps: "Triceps", forearms: "Forearms", abs: "Abs", obliques: "Obliques", quads: "Quads", hamstrings: "Hamstrings", glutes: "Glutes", calves: "Calves", adductors: "Inner thighs", serratus: "Serratus", tibialis: "Shins",
+};
+/** Where a muscle is, when its everyday name doesn't already say so. */
+const PLACE                                  = {
+  lats: "The sides of your back", upperBack: "Between and below your shoulder blades", traps: "From your neck to the middle of your back", biceps: "The front of your upper arm", triceps: "The back of your upper arm", forearms: "Lower arm and grip",
+  obliques: "The sides of your waist", quads: "The front of your thigh", hamstrings: "The back of your thigh", glutes: "Butt", calves: "The back of your lower leg", serratus: "The side of your ribs, under your armpit", tibialis: "The front of your lower leg",
+};
+/** Shown under the real name. */
+const EVERYDAY                         = {
+  chest: "Chest, or pecs", lats: "Lats, the sides of your back", upperBack: "Upper back, between and below your shoulder blades", traps: "Traps, from your neck to the middle of your back", lowerBack: "Lower back",
+  frontDelts: "Front shoulders, or front delts", sideDelts: "Side shoulders, or side delts", rearDelts: "Rear shoulders, or rear delts",
+  biceps: "Biceps, the front of your upper arm", triceps: "Triceps, the back of your upper arm", forearms: "Lower arm and grip",
+  abs: "Abs", obliques: "The sides of your waist", quads: "Quads, the front of your thigh", hamstrings: "The back of your thigh", glutes: "Butt", calves: "The back of your lower leg", adductors: "Inner thighs",
+  serratus: "The side of your ribs, under your armpit", tibialis: "Shins, the front of your lower leg",
+};
+/** What the search box understands besides the real names. */
+const SAID                         = {
+  chest: "chest pecs", lats: "lats", upperBack: "upper back", traps: "traps", lowerBack: "lower back", frontDelts: "front shoulders delts", sideDelts: "side shoulders delts", rearDelts: "rear shoulders delts",
+  biceps: "biceps", triceps: "triceps", forearms: "grip", abs: "abs", obliques: "side abs", quads: "quads", hamstrings: "hams", glutes: "butt", calves: "calf", adductors: "inner thighs", serratus: "ribs boxer", tibialis: "shins tib front of the calves calf",
+};
+
+/** The real muscles, or heads of a muscle, inside each group. At most three each. Only ones that anatomy names and that you can see on the body: no made-up halves. */
+const PARTS = {
+  chest: { chestUpper: "Clavicular head", chestMid: "Sternal head", chestLower: "Abdominal head" }, traps: { trapUpper: "Upper fibers", trapMid: "Middle fibers", trapLower: "Lower fibers" },
+  biceps: { bicepLong: "Long head", bicepShort: "Short head" }, triceps: { tricepLong: "Long head", tricepSide: "Lateral head", tricepMid: "Medial head" },
+  quads: { quadOuter: "Vastus lateralis", quadFront: "Rectus femoris", quadInner: "Vastus medialis" }, hamstrings: { hamOuter: "Biceps femoris", hamMid: "Semitendinosus", hamInner: "Semimembranosus" },
+  glutes: { gluteMax: "Gluteus maximus", gluteSide: "Gluteus medius & minimus" }, calves: { calfUpper: "Gastrocnemius", calfLower: "Soleus" },
+  forearms: { forearmTop: "Brachioradialis", forearmFlex: "Wrist flexors", forearmExt: "Wrist extensors" },
+}                                                                   ;
+                                                 
+                                                          
+/** The parts of a muscle with their names. Empty for a muscle that has none. */
+const partsOf = (m               )                   => (m && m in PARTS ? (Object.entries(PARTS[m                      ])                    ) : []);
+const isPart = (x         )            => typeof x === "string" && Object.values(PARTS).some((p) => Object.hasOwn(p, x));
+/** The same muscles by where they are. Only a friendlier label: the muscle behind it is the real one above. */
+const PLAIN_PARTS                       = {
+  chestUpper: "Upper chest", chestMid: "Middle chest", chestLower: "Lower chest", trapUpper: "Upper traps", trapMid: "Middle traps", trapLower: "Lower traps",
+  bicepLong: "Outer biceps", bicepShort: "Inner biceps", tricepLong: "Inner triceps", tricepSide: "Outer triceps", tricepMid: "Lower triceps",
+  quadOuter: "Outer quad", quadFront: "Middle quad", quadInner: "Inner quad", hamOuter: "Outer hamstring", hamMid: "Middle hamstring", hamInner: "Inner hamstring",
+  gluteMax: "Main glute", gluteSide: "Side glutes", calfUpper: "Upper calf", calfLower: "Lower calf", forearmTop: "Upper forearm", forearmFlex: "Inner forearm", forearmExt: "Outer forearm",
+};
+/** Where each one is, in everyday words. */
+const PART_PLACE                       = {
+  chestUpper: "Your upper chest", chestMid: "The middle of your chest", chestLower: "Your lower chest", trapUpper: "From your neck to your shoulders", trapMid: "Between your shoulder blades", trapLower: "Down the middle of your back",
+  bicepLong: "The outside of your biceps", bicepShort: "The inside of your biceps", tricepLong: "The inside of your triceps", tricepSide: "The outside of your triceps", tricepMid: "Just above your elbow",
+  quadOuter: "The outside of your thigh", quadFront: "Down the middle of your thigh", quadInner: "The teardrop above your knee", hamOuter: "The outside of your hamstrings", hamMid: "The middle of your hamstrings, toward the inside", hamInner: "The inner edge, down to your knee",
+  gluteMax: "The big one", gluteSide: "The side of your hip", calfUpper: "The two big ones at the top", calfLower: "Underneath, down to your heel",
+  forearmTop: "The thumb side, up to your elbow", forearmFlex: "The palm side", forearmExt: "The back of your forearm",
+};
+/** Other words people search for a part by. */
+const PART_SAID                                = { gluteSide: "hip abductors outer hips" };
+/** What a part can't do, so nobody expects too much of it. */
+const VASTI = "The vastus lateralis (outside) and medialis (inside) grow together. No exercise works just one.", CURLS = "Every curl works both heads. No study shows a curl that grows just one.";
+const PART_NOTES                                = {
+  quadInner: VASTI, quadOuter: VASTI, bicepLong: CURLS, bicepShort: CURLS,
+  chestLower: "No exercise works only this one. Flat and decline presses work it along with the sternal head.",
+  trapLower: "No exercise here works only these. Pull-ups and chin-ups work them along with your back.",
+  gluteSide: "Also called your hip abductors, because they lift your leg out to the side. The minimus, the smallest glute, is hidden right under the medius, so they share one spot.",
+  forearmTop: "It bends your elbow, so every curl works it. Studies disagree on which grip works it most.",
+  forearmFlex: "A group of muscles that curl your wrist and close your hand, so anything you have to hold on to works them.",
+  forearmExt: "A group of muscles that bend your hand back. They also keep your wrist straight when you grip.",
+  hamInner: "No exercise works only this one. Hip hinges and leg curls grow it along with the others.",
+};
+/** The notes that name a muscle, without the real names. */
+const PLAIN_NOTES                                = {
+  quadInner: "The outer and inner quad grow together. No exercise works just one.", quadOuter: "The outer and inner quad grow together. No exercise works just one.",
+  bicepLong: "Every curl works both sides. No study shows a curl that grows just one.", bicepShort: "Every curl works both sides. No study shows a curl that grows just one.",
+  chestLower: "No exercise works only this one. Flat and decline presses work it along with your middle chest.",
+  gluteSide: "Also called your hip abductors, because they lift your leg out to the side. It's two muscles, with the smaller one hidden under the other, so they share one spot.",
+};
+/** Parts from older versions of the app that turned out not to be real muscles. Nothing = the whole muscle. */
+const OLD                              = { gluteUpper: "gluteMax", gluteLower: "gluteMax", hamUpper: null, hamLower: null, absUpper: null, absLower: null };
+/** The parts written down by any version of the app, or by anyone else. */
+const readParts = (x         )         => [...new Set((Array.isArray(x) ? x.slice(0, 20) : []).map((p) => (typeof p === "string" && Object.hasOwn(OLD, p) ? OLD[p] : p)).filter(isPart))];
+
+/** The parts of one muscle this exercise is for. One you made without saying which part counts for all of them. */
+function partsIn(e                                                              , m        )         {
+  const all = partsOf(m).map(([p]) => p), own = all.filter((p) => e.parts?.includes(p));
+  return own.length || !e.custom || !(e.primary.includes(m) || e.secondary.includes(m)) ? own : all;
+}
+/** The parts it's mostly for. Empty when it works the whole muscle with no focus, so nothing gets made up. */
+function focusOf(e                                                                       , m        )         {
+  const own = partsIn(e, m), most = own.filter((p) => e.most?.includes(p)); return most.length ? most : own.length < partsOf(m).length ? own : [];
+}
+const listed = (m        , parts        , plain         ) => partsOf(m).filter(([p]) => parts.includes(p)).map(([p, x]) => (plain ? PLAIN_PARTS[p] : x).toLowerCase());
+const names = (m        , parts        , plain         ) => { const n = listed(m, parts, plain); return n.length > 2 ? `${n.slice(0, -1).join(", ")} and ${n.at(-1)}` : n.join(" and "); };
+/** "Glutes" or "Glutes (gluteus maximus)". In everyday names just "Main glute", because that already says which muscle. */
+function muscleName(e                                                                       , m        , plain = false)         {
+  const top = focusOf(e, m); if (!top.length) return plain ? PLAIN[m] : MUSCLES[m];
+  return plain ? top.map((p) => PLAIN_PARTS[p]).join(", ") : `${MUSCLES[m]} (${listed(m, top, false).join(", ")})`;
+}
+/** All the parts of a muscle, and which body part a head or fiber belongs to. */
+const WHOLE                                     = { chest: "all three heads of your chest", traps: "all three parts of your traps", biceps: "both heads of your biceps", triceps: "all three heads of your triceps", quads: "all of your quads", hamstrings: "all three hamstring muscles", glutes: "all three glute muscles", calves: "both calf muscles", forearms: "all of your forearm" };
+const PLAIN_WHOLE               = { ...WHOLE, chest: "your whole chest", traps: "all of your traps", biceps: "both sides of your biceps", triceps: "all of your triceps" };
+const OF                                  = { chest: " of your chest", traps: " of your traps", biceps: " of your biceps", triceps: " of your triceps" };
+/** What it does for the parts of a muscle, in one line. Says so when it has no focus. Nothing for a muscle without parts, or one it only helps with. */
+function focusLine(e                                                                       , m        , plain = false)         {
+  const all = partsOf(m).map(([p]) => p), own = partsIn(e, m), top = focusOf(e, m), rest = own.filter((p) => !top.includes(p)), none = all.filter((p) => !own.includes(p)); if (!all.length || !own.length || e.custom) return "";
+  const whole = (plain ? PLAIN_WHOLE : WHOLE)[m                      ];
+  if (!top.length) return `Works ${whole}, with no focus on ${all.length === 2 && !whole.startsWith("all") ? "either one" : plain ? "one part" : "one"}.`;
+  const the = plain ? "your" : "the", The = plain ? "Your" : "The", many = rest.length > 1 || m === "traps" || rest[0] === "gluteSide";
+  return `${rest.length ? "Mostly works" : "Works"} ${the} ${names(m, top, plain)}${plain ? "" : (OF[m] ?? "")}.${rest.length ? ` ${The} ${names(m, rest, plain)} ${many ? "work" : "works"} too.` : ""}${none.length ? ` Does little for ${the} ${names(m, none, plain)}.` : ""}`;
+}
+
+/** Which names you see. Picked in Settings. */
+                                                
+                                                                                   
+const lower = (s        ) => s[0].toLowerCase() + s.slice(1);
+const speak = (plain         ) => ({
+  muscle: (m        )         => (plain ? PLAIN[m] : MUSCLES[m]),
+  part: (p      , real        )         => (plain ? PLAIN_PARTS[p] : real),
+  /** The small line under a muscle's name: the real name and where it is, or what people call it. */
+  about: (m        )         => (plain ? [MUSCLES[m] === PLAIN[m] ? "" : MUSCLES[m], PLACE[m]].filter(Boolean).join(". ") : EVERYDAY[m]),
+  /** Where the parts you picked are, and what they can't do on their own. */
+  notes: (parts        )         => [...new Set([...parts.map((p) => (plain ? `${REAL[p]}: ${lower(PART_PLACE[p])}.` : `${PART_PLACE[p]}.`)), ...parts.map((p) => (plain && PLAIN_NOTES[p]) || PART_NOTES[p])])].filter(Boolean).join(" "),
+  full: (e       , m        ) => muscleName(e, m, plain),
+  focus: (e       , m        ) => focusLine(e, m, plain),
+});
+const REAL = Object.assign({}, ...Object.values(PARTS))                        ;
+/** Every muscle name people read comes from here. */
+const NAMES                                              = { everyday: speak(true), detailed: speak(false) };
+
+const GROUPS = {
+  Chest: ["chest"], Back: ["lats", "upperBack", "traps", "lowerBack"], Shoulders: ["frontDelts", "sideDelts", "rearDelts"],
+  Arms: ["biceps", "triceps", "forearms"], Legs: ["quads", "hamstrings", "glutes", "calves", "tibialis", "adductors"], Core: ["abs", "obliques", "serratus"],
+}                                                     ;
+                                        
+
+                                                                                                   
+                        
+                                                                                         
+                                                                                  
+                                                                         
+                                                                                                      
+                 
+                                                                                                   
+                 
+                                                           
+                
+                                             
+                      
+                                       
+                
+                                                                                      
+                 
+  
+const PAIRS = new Set(["db-bench-press", "incline-db-press", "db-fly", "shrug", "db-shoulder-press", "lateral-raise", "front-raise", "rear-delt-fly", "db-curl", "hammer-curl", "farmer-carry", "lunge", "split-squat", "step-up", "calf-raise", "chest-supported-row", "arnold-press", "incline-db-curl", "triceps-kickback", "reverse-lunge", "walking-lunge", "db-rdl", "single-leg-rdl", "serratus-punch", "side-lunge", "curtsy-lunge", "db-floor-press", "decline-db-press", "spider-curl", "zottman-curl", "db-skull-crusher"]), ONE_ARM = new Set(["db-row", "concentration-curl"]);
+/** What a dumbbell weight counts: the dumbbell in one hand, or the only one there is. Nothing for other equipment. */
+const weighs = (e                                             ) => (e.equipment !== "Dumbbell" ? "" : e.pair || ONE_ARM.has(e.id) ? "each side" : "one dumbbell");
+/** Goes in front of a list of sets. */
+const sideOf = (e                                             ) => ({ "each side": "Each side: ", "one dumbbell": "One dumbbell: ", "": "" })[weighs(e)];
+
+// Which parts each exercise works. A star means studies found it works or grows that one most. No star = no focus found, and the app says so. A part that's left out hardly grows from it.
+// Chest: flat presses work the sternal and lower part most, incline ones the clavicular head, which also grew more from them (2020 study of five bench angles PMC7579505, 8 weeks of training PMC7449336, heads measured apart 34644424). Nobody found a focus for flies and dips.
+// Trapezius: shrugs work the upper fibers most, pulling your arms out to the side while bent over the middle and lower (Ekstrom 2003), seated rows the middle (Lehman 2004), pull-ups the lower (Youdas 2010).
+// Triceps: 10 weeks of bench presses alone grew the lateral head (+7%) and not the long one, lying presses alone the long (+18%) and medial (+14%) and not the lateral (Brandao 2020). Arms overhead grow all of it more than arms down, the long head most (Maeo 2023). Only the long head crosses the shoulder.
+// Biceps: no study measured the two heads growing apart, so no curl has a focus.
+// Quads: squats grow the outer and inner quad and hardly the front one, leg extensions grow the front one most (Zabaleta-Korta 2021, Kojic 2022).
+// Hamstrings: 12 weeks of leg curls grew the semitendinosus most (+19 to 24%) and the other two as well, seated more than lying (Maeo 2021, PMC7969179). Nordic curls grew the semitendinosus (+20%) and the short head of the biceps femoris (+22%), not the semimembranosus (38857522). Hip hinges work all three about the same (Bourne 2017, 27583444).
+// Glutes: 9 weeks of hip thrusts or squats grew the maximus and hardly the medius (Plotkin 2023, PMC10593473). Pushing the leg out to the side grew both about the same, pushing it back mostly the maximus (Attarieh 2026, 10.1519/JSC.0000000000005701). Standing on one leg makes the medius work harder (EMG only). Turning on a planted leg (squish the bug) has no study of its own yet, so it has no focus.
+// Calves: standing raises grow the gastrocnemius far more than seated ones, the soleus grows the same with both (Kinoshita 2023).
+// Forearms: every curl works the brachioradialis, and studies disagree on which grip works it most (PMC4526813 palms down, PMC10054060 palms up), so no curl has a focus. Which way a wrist curl bends your wrist decides between flexors and extensors: that is what those muscles do.
+// Serratus: the push-up plus and the dynamic hug worked it most of eight exercises (Decker 1999, 10569366), the punch worked it with the least help from the chest (Castelein 2016, 26749459).
+// Decline presses work the sternal and lower part like flat ones (Lauver 2016, 25799093). Inverted rows are among the best for the middle trapezius (ACE 2018, eight back exercises).
+// Abs: the rectus abdominis is one muscle, and studies disagree on whether any exercise favors its top or bottom, so it isn't split.
+const CHEST = "chestUpper chestMid chestLower", FLAT = "chestUpper chestMid* chestLower*", INCLINE = "chestUpper* chestMid chestLower", TRAPS = "trapUpper trapMid trapLower", PRESS = "tricepSide* tricepMid", TRI = "tricepLong tricepSide tricepMid", BI = "bicepLong bicepShort", HAMS = "hamOuter hamMid hamInner", SQUAT = "quadOuter quadInner gluteMax", LUNGE = "quadOuter quadInner gluteMax* gluteSide";
+const WORKS                         = {
+  "bench-press": `${FLAT} ${PRESS}`, "db-bench-press": `${FLAT} ${PRESS}`, "machine-chest-press": `${FLAT} ${PRESS}`, "push-up": `${FLAT} ${PRESS}`, "incline-bench-press": `${INCLINE} ${PRESS}`, "incline-db-press": `${INCLINE} ${PRESS}`, "close-grip-bench": `${PRESS} ${FLAT}`, dip: `${CHEST} ${TRI}`,
+  "db-fly": CHEST, "cable-fly": CHEST, "machine-fly": CHEST, "overhead-press": TRI, "db-shoulder-press": TRI,
+  shrug: "trapUpper* trapMid forearmFlex", "upright-row": "trapUpper* trapMid", "farmer-carry": `${TRAPS} forearmFlex`, "lateral-raise": TRAPS, "barbell-row": "trapUpper trapMid* trapLower", "db-row": "trapUpper trapMid* trapLower", "seated-cable-row": "trapUpper trapMid* trapLower", "face-pull": TRAPS, "rear-delt-fly": "trapUpper trapMid* trapLower*", "pull-up": "trapMid trapLower*", "chin-up": `trapMid trapLower* ${BI}`, deadlift: `${HAMS} gluteMax ${TRAPS} forearmFlex`,
+  "barbell-curl": `${BI} forearmTop`, "db-curl": `${BI} forearmTop`, "cable-curl": `${BI} forearmTop`, "hammer-curl": `${BI} forearmTop`, "preacher-curl": `${BI} forearmTop`,
+  "overhead-extension": "tricepLong* tricepSide tricepMid", "skull-crusher": "tricepLong* tricepMid*", "tricep-pushdown": TRI, "straight-arm-pulldown": "tricepLong",
+  squat: "quadOuter quadInner gluteMax", "front-squat": "quadOuter quadInner gluteMax", "goblet-squat": "quadOuter quadInner gluteMax", "leg-press": "quadOuter quadInner gluteMax",
+  lunge: "quadOuter quadInner gluteMax* gluteSide", "split-squat": "quadOuter quadInner gluteMax* gluteSide", "step-up": "quadOuter quadInner gluteMax* gluteSide", "leg-extension": "quadFront* quadOuter quadInner", "reverse-nordic": "quadFront* quadOuter quadInner",
+  "romanian-deadlift": `${HAMS} gluteMax forearmFlex`, "sumo-deadlift": `quadOuter quadInner gluteMax ${TRAPS}`, "good-morning": `${HAMS} gluteMax`, "kettlebell-swing": `${HAMS} gluteMax`, "back-extension": `${HAMS} gluteMax`,
+  "leg-curl": "hamOuter hamMid* hamInner", "seated-leg-curl": "hamOuter hamMid* hamInner", "nordic-curl": "hamMid* hamOuter*",
+  "hip-thrust": "gluteMax", "glute-bridge": "gluteMax", "cable-kickback": "gluteMax", "hip-abduction": "gluteMax gluteSide", "cable-hip-abduction": "gluteMax gluteSide", "squish-the-bug": "gluteMax gluteSide", "side-leg-raise": "gluteMax gluteSide",
+  "decline-bench-press": `${FLAT} ${PRESS}`, "incline-machine-press": `${INCLINE} ${PRESS}`, "incline-push-up": `${FLAT} ${PRESS}`, "db-pullover": `${CHEST} tricepLong`, "diamond-push-up": `${PRESS} ${FLAT}`, "bench-dip": `${CHEST} ${TRI}`,
+  "t-bar-row": "trapUpper trapMid* trapLower", "chest-supported-row": "trapUpper trapMid* trapLower", "machine-row": "trapUpper trapMid* trapLower", "inverted-row": "trapUpper trapMid* trapLower", "barbell-shrug": "trapUpper* trapMid forearmFlex", superman: "gluteMax",
+  "arnold-press": TRI, "machine-shoulder-press": TRI, "push-press": TRI, "cable-lateral-raise": TRAPS, "reverse-machine-fly": "trapUpper trapMid* trapLower*",
+  "incline-db-curl": `${BI} forearmTop`, "concentration-curl": `${BI} forearmTop`, "reverse-curl": `${BI} forearmTop forearmExt`, "wrist-curl": "forearmFlex", "reverse-wrist-curl": "forearmExt", "dead-hang": "forearmFlex", "cable-overhead-extension": "tricepLong* tricepSide tricepMid", "triceps-kickback": TRI,
+  "hack-squat": "quadOuter quadInner gluteMax", "bodyweight-squat": "quadOuter quadInner gluteMax", "wall-sit": "quadOuter quadInner gluteMax", "reverse-lunge": "quadOuter quadInner gluteMax* gluteSide", "walking-lunge": "quadOuter quadInner gluteMax* gluteSide",
+  "trap-bar-deadlift": `quadOuter quadInner gluteMax ${HAMS} ${TRAPS} forearmFlex`, "db-rdl": `${HAMS} gluteMax forearmFlex`, "single-leg-rdl": `${HAMS} gluteMax gluteSide`, "cable-pull-through": `${HAMS} gluteMax`, "leg-press-calf-raise": "calfUpper* calfLower",
+  "calf-raise": "calfUpper* calfLower", "single-leg-calf-raise": "calfUpper* calfLower", "seated-calf-raise": "calfLower",
+  // Which muscles the exercises from Zercher squat on work comes from the lists on strengthlog.com, for the ones it has.
+  // Gluteus medius: single-leg squats and clamshells were among the hardest of 18 exercises for it (Boren 2011, 22034614), the single-leg bridge among the best in a review (Moore 2020, PMC7727410).
+  // The rest belong to a family that was measured above, so they get the same parts. A star only where the movement is the same.
+  "zercher-squat": SQUAT, "box-squat": SQUAT, "safety-bar-squat": SQUAT, "smith-squat": SQUAT, "overhead-squat": SQUAT, "belt-squat": SQUAT, "pistol-squat": "quadOuter quadInner gluteMax gluteSide", "cossack-squat": SQUAT, "sissy-squat": "quadFront* quadOuter quadInner", "jump-squat": SQUAT, "box-jump": SQUAT, "single-leg-press": SQUAT, "barbell-lunge": LUNGE, "side-lunge": LUNGE, "curtsy-lunge": LUNGE,
+  "stiff-leg-deadlift": `${HAMS} gluteMax forearmFlex`, "rack-pull": `gluteMax ${HAMS} ${TRAPS} forearmFlex`, "deficit-deadlift": `${HAMS} gluteMax ${TRAPS} forearmFlex`, "glute-ham-raise": `${HAMS} gluteMax`, "standing-leg-curl": "hamOuter hamMid* hamInner", "reverse-hyper": `${HAMS} gluteMax`, "machine-hip-thrust": "gluteMax", "single-leg-glute-bridge": "gluteMax gluteSide", "donkey-kick": "gluteMax", "machine-glute-kickback": "gluteMax", "fire-hydrant": "gluteMax gluteSide", clamshell: "gluteMax gluteSide",
+  "power-clean": `gluteMax quadOuter quadInner ${HAMS} ${TRAPS} forearmFlex`, "hang-clean": `gluteMax quadOuter quadInner ${HAMS} ${TRAPS} forearmFlex`, "clean-and-jerk": `gluteMax quadOuter quadInner ${HAMS} ${TRAPS} ${TRI} forearmFlex`, snatch: `gluteMax quadOuter quadInner ${HAMS} ${TRAPS} forearmFlex calfUpper calfLower`, thruster: `${SQUAT} ${HAMS} ${TRI} calfUpper calfLower`, "turkish-get-up": `gluteMax quadOuter quadInner ${HAMS} ${TRAPS}`, burpee: `${SQUAT} ${CHEST} ${TRI} calfUpper calfLower`, "sled-push": `${SQUAT} calfUpper calfLower`,
+  "floor-press": `${FLAT} ${PRESS}`, "db-floor-press": `${FLAT} ${PRESS}`, "smith-bench": `${FLAT} ${PRESS}`, "smith-incline": `${INCLINE} ${PRESS}`, "decline-db-press": `${FLAT} ${PRESS}`, "landmine-press": `${CHEST} ${TRI}`, "low-cable-fly": CHEST, "high-cable-fly": CHEST, "machine-dip": `${CHEST} ${TRI}`, "pike-push-up": TRI, "z-press": TRI, "machine-lateral-raise": TRAPS, "cable-rear-delt-fly": "trapUpper trapMid* trapLower*",
+  "pendlay-row": "trapUpper trapMid* trapLower", "meadows-row": "trapUpper trapMid* trapLower", "seal-row": "trapUpper trapMid* trapLower", "one-arm-cable-row": "trapUpper trapMid* trapLower", "assisted-pull-up": "trapMid trapLower*", "neutral-grip-pull-up": "trapMid trapLower*", "muscle-up": `${CHEST} ${TRI}`,
+  "ez-bar-curl": `${BI} forearmTop`, "spider-curl": `${BI} forearmTop`, "bayesian-curl": `${BI} forearmTop`, "zottman-curl": `${BI} forearmTop forearmExt`, "machine-curl": `${BI} forearmTop`, "rope-pushdown": TRI, "db-skull-crusher": "tricepLong* tricepMid*", "suitcase-carry": `${TRAPS} forearmFlex`,
+};
+const works = (id        ) => { const all = WORKS[id]?.split(" ") ?? [], most = all.filter((p) => p.endsWith("*")).map((p) => p.slice(0, -1))          ; return { ...(all.length ? { parts: all.map((p) => p.replace("*", ""))           } : {}), ...(most.length ? { most } : {}) }; };
+/** Other names people search for. */
+const ALSO                         = { "safety-bar-squat": "ssb yoke", "belt-squat": "hip belt", "pistol-squat": "one leg single", "cossack-squat": "side lunge lateral", "side-lunge": "lateral cossack", "stiff-leg-deadlift": "straight leg sldl", "rack-pull": "block pull partial deadlift", "glute-ham-raise": "ghr ghd", "reverse-hyper": "hyperextension", "machine-hip-thrust": "glute drive", "clean-and-jerk": "olympic", snatch: "power olympic", "power-clean": "olympic", "hang-clean": "olympic", "turkish-get-up": "tgu", "sled-push": "prowler", "smith-bench": "smith", "landmine-press": "angled", "low-cable-fly": "upward crossover upper", "high-cable-fly": "downward crossover lower", "pike-push-up": "handstand", "z-press": "seated floor", "one-arm-pulldown": "single arm", "one-arm-cable-row": "single arm", "neutral-grip-pull-up": "hammer grip", "ez-bar-curl": "easy curl bar", "bayesian-curl": "behind the back cable", "db-skull-crusher": "lying triceps extension", "suitcase-carry": "one arm farmer walk", "toes-to-bar": "t2b", "decline-sit-up": "bench", "machine-crunch": "abdominal", "squish-the-bug": "cable hip external rotation squash the bug twist", "cable-hip-abduction": "cable abductors abductor" };
+const x = (id        , name        , equipment           , primary        , secondary        , step        , reps                  , ...cues          )           =>
+  ({ id, name, equipment, primary: primary.split(" ")            , secondary: secondary ? (secondary.split(" ")            ) : [], step, reps, cues, ...(PAIRS.has(id) ? { pair: true } : {}), ...(ALSO[id] ? { also: ALSO[id] } : {}), ...works(id) });
+const rare = (...a                      )           => ({ ...x(...a), rare: true });
+
+const EXERCISES             = [
+  x("bench-press", "Bench press", "Barbell", "chest", "triceps frontDelts", 5, [5, 8], "Pull your shoulder blades together", "Lower the bar to mid chest", "Press up and slightly back"),
+  x("incline-bench-press", "Incline bench press", "Barbell", "chest frontDelts", "triceps", 5, [6, 10], "Set the bench to about 30 to 45 degrees", "Lower to your upper chest", "Keep your wrists stacked"),
+  x("close-grip-bench", "Close-grip bench press", "Barbell", "triceps", "chest frontDelts", 5, [6, 10], "Hands just inside shoulder width", "Keep elbows close to your sides", "Lock out at the top"),
+  x("db-bench-press", "Dumbbell bench press", "Dumbbell", "chest", "triceps frontDelts", 5, [6, 10], "Start with the weights over your shoulders", "Lower until you feel a stretch", "Press up and together"),
+  x("incline-db-press", "Incline dumbbell press", "Dumbbell", "chest frontDelts", "triceps", 5, [8, 12], "Set the bench to about 30 to 45 degrees", "Lower to the sides of your chest", "Press up and together"),
+  x("db-fly", "Dumbbell fly", "Dumbbell", "chest", "frontDelts", 5, [10, 15], "Keep a soft bend in your elbows", "Open wide until you feel a stretch", "Squeeze your chest to close"),
+  x("cable-fly", "Cable fly", "Cable", "chest", "frontDelts", 5, [10, 15], "Step forward and lean in slightly", "Keep a soft bend in your elbows", "Bring your hands together in front"),
+  x("machine-chest-press", "Machine chest press", "Machine", "chest", "triceps frontDelts", 5, [8, 12], "Handles level with mid chest", "Keep your back on the pad", "Press without locking hard"),
+  x("incline-machine-press", "Incline chest press machine", "Machine", "chest frontDelts", "triceps", 5, [8, 12], "Handles level with your upper chest", "Keep your back on the pad", "Press up and forward"),
+  x("machine-fly", "Machine fly", "Machine", "chest", "frontDelts", 5, [10, 15], "Keep your back on the pad", "Lead with your elbows", "Pause when your hands meet"),
+  x("push-up", "Push-up", "Bodyweight", "chest", "triceps frontDelts abs", 0, [8, 20], "Straight line from head to heels", "Lower your chest to the floor", "Push the floor away"),
+  x("incline-push-up", "Incline push-up", "Bodyweight", "chest", "triceps frontDelts abs", 0, [8, 20], "Put your hands on a bench or a box", "Straight line from head to heels", "The higher the bench, the easier it gets"),
+  x("dip", "Dip", "Bodyweight", "chest triceps", "frontDelts", 5, [6, 12], "Lean forward slightly", "Lower until elbows reach 90 degrees", "Press to straight arms"),
+  x("decline-bench-press", "Decline bench press", "Barbell", "chest", "triceps frontDelts", 5, [6, 10], "Hook your legs under the pads", "Lower the bar to your lower chest", "Press straight up"),
+
+  x("deadlift", "Deadlift", "Barbell", "hamstrings glutes lowerBack", "upperBack traps forearms quads", 10, [3, 6], "Bar over the middle of your feet", "Brace and keep your back flat", "Push the floor away and stand tall"),
+  x("barbell-row", "Barbell row", "Barbell", "lats upperBack", "biceps rearDelts traps lowerBack", 5, [6, 10], "Hinge with a flat back", "Pull the bar to your belly button", "Lower under control"),
+  x("db-row", "One-arm dumbbell row", "Dumbbell", "lats", "upperBack biceps rearDelts traps", 5, [8, 12], "Brace one hand and knee on the bench", "Drive your elbow back", "Let the weight stretch you at the bottom"),
+  x("pull-up", "Pull-up", "Bodyweight", "lats", "upperBack biceps traps", 5, [5, 10], "Start from a full hang", "Drive your elbows down", "Get your chin over the bar"),
+  x("chin-up", "Chin-up", "Bodyweight", "lats biceps", "upperBack traps", 5, [5, 10], "Palms facing you", "Pull your chest to the bar", "Lower all the way down"),
+  x("lat-pulldown", "Lat pulldown", "Cable", "lats", "biceps upperBack", 5, [8, 12], "Lean back slightly", "Pull the bar to your upper chest", "Control it back up"),
+  x("close-grip-pulldown", "Close-grip pulldown", "Cable", "lats", "biceps upperBack", 5, [8, 12], "Hold the handle with your palms facing each other", "Pull it to your upper chest", "Control it back up"),
+  x("seated-cable-row", "Seated cable row", "Cable", "upperBack lats", "biceps rearDelts traps", 5, [8, 12], "Sit tall with soft knees", "Pull to your stomach", "Squeeze your shoulder blades"),
+  x("machine-row", "Machine row", "Machine", "upperBack lats", "biceps rearDelts traps", 5, [8, 12], "Keep your chest on the pad", "Drive your elbows back", "Let your shoulder blades slide forward again"),
+  x("t-bar-row", "T-bar row", "Barbell", "upperBack lats", "biceps rearDelts traps lowerBack", 5, [6, 12], "Stand over the bar and hinge with a flat back", "Pull the handle to your stomach", "Lower until your arms are straight"),
+  x("chest-supported-row", "Chest-supported dumbbell row", "Dumbbell", "upperBack lats", "biceps rearDelts traps", 5, [8, 12], "Lie face down on an incline bench", "Drive your elbows back", "Lower until your arms hang straight"),
+  x("inverted-row", "Inverted row", "Bodyweight", "upperBack lats", "biceps rearDelts traps", 0, [8, 15], "Hang under a bar with your heels on the floor", "Keep your body in one straight line", "Pull your chest to the bar"),
+  x("straight-arm-pulldown", "Straight-arm pulldown", "Cable", "lats", "triceps abs", 5, [10, 15], "Hinge forward slightly", "Keep your arms nearly straight", "Sweep the bar to your thighs"),
+  x("db-pullover", "Dumbbell pullover", "Dumbbell", "chest lats", "triceps", 5, [10, 15], "Hold one dumbbell over your chest with both hands", "Lower it behind your head with a soft bend in your elbows", "Pull it back over your chest"),
+  x("face-pull", "Face pull", "Cable", "rearDelts", "upperBack traps", 5, [12, 20], "Set the rope at face height", "Pull toward your eyes", "Finish with elbows high and wide"),
+  x("shrug", "Dumbbell shrug", "Dumbbell", "traps", "forearms", 5, [10, 15], "Arms long at your sides", "Lift your shoulders straight up", "Pause at the top"),
+  x("barbell-shrug", "Barbell shrug", "Barbell", "traps", "forearms", 5, [8, 15], "Hold the bar in front of your thighs", "Lift your shoulders straight up", "Pause at the top"),
+  x("back-extension", "Back extension", "Bodyweight", "lowerBack", "glutes hamstrings", 5, [10, 15], "Hinge at your hips", "Lower until you feel a stretch", "Stop when your body is straight"),
+  x("superman", "Superman", "Bodyweight", "lowerBack", "glutes", 0, [10, 20], "Lie face down with your arms out in front", "Lift your arms, chest and legs together", "Hold for a second, then lower"),
+
+  x("overhead-press", "Overhead press", "Barbell", "frontDelts", "triceps sideDelts", 5, [5, 8], "Squeeze your glutes and brace", "Press straight up past your face", "Finish with the bar over mid foot"),
+  x("db-shoulder-press", "Dumbbell shoulder press", "Dumbbell", "frontDelts sideDelts", "triceps", 5, [8, 12], "Start with the weights at ear height", "Press up without arching", "Lower under control"),
+  x("machine-shoulder-press", "Machine shoulder press", "Machine", "frontDelts sideDelts", "triceps", 5, [8, 12], "Handles level with your shoulders", "Keep your back on the pad", "Press up without locking hard"),
+  x("arnold-press", "Arnold press", "Dumbbell", "frontDelts sideDelts", "triceps", 5, [8, 12], "Start with your palms facing you", "Turn your palms forward as you press", "Turn them back on the way down"),
+  x("lateral-raise", "Lateral raise", "Dumbbell", "sideDelts", "traps", 2.5, [12, 20], "Soft bend in your elbows", "Raise out to shoulder height", "Lower slowly"),
+  x("cable-lateral-raise", "Cable lateral raise", "Cable", "sideDelts", "traps", 2.5, [12, 20], "Stand sideways to a low pulley", "Raise your far arm out to shoulder height", "Lower slowly, then switch sides"),
+  x("front-raise", "Front raise", "Dumbbell", "frontDelts", "sideDelts", 2.5, [10, 15], "Keep your body still", "Raise to shoulder height", "Lower slowly"),
+  x("rear-delt-fly", "Rear delt fly", "Dumbbell", "rearDelts", "upperBack traps", 2.5, [12, 20], "Hinge until your chest faces the floor", "Raise out to the sides", "Lead with your elbows"),
+  x("reverse-machine-fly", "Reverse machine fly", "Machine", "rearDelts", "upperBack traps", 5, [12, 20], "Sit facing the pad", "Open your arms out and back", "Stop when your hands are level with your shoulders"),
+  x("upright-row", "Upright row", "Barbell", "sideDelts traps", "biceps", 5, [10, 15], "Hands about shoulder width", "Lead with your elbows", "Stop at chest height"),
+  x("push-press", "Push press", "Barbell", "frontDelts", "triceps sideDelts quads glutes", 5, [3, 6], "Dip a little at the knees", "Drive up with your legs", "Finish by pressing the bar overhead"),
+
+  x("barbell-curl", "Barbell curl", "Barbell", "biceps", "forearms", 5, [8, 12], "Pin your elbows to your sides", "Curl without swinging", "Lower all the way"),
+  x("db-curl", "Dumbbell curl", "Dumbbell", "biceps", "forearms", 5, [8, 12], "Palms forward", "Keep your elbows still", "Squeeze at the top"),
+  x("hammer-curl", "Hammer curl", "Dumbbell", "biceps forearms", "", 5, [8, 12], "Palms facing each other", "Keep your elbows still", "Lower slowly"),
+  x("preacher-curl", "Preacher curl", "Barbell", "biceps", "forearms", 5, [8, 12], "Upper arms flat on the pad", "Curl up without lifting your elbows", "Lower until almost straight"),
+  x("cable-curl", "Cable curl", "Cable", "biceps", "forearms", 5, [10, 15], "Stand close to the pulley", "Keep your elbows still", "Squeeze at the top"),
+  x("incline-db-curl", "Incline dumbbell curl", "Dumbbell", "biceps", "forearms", 5, [8, 12], "Sit back on an incline bench", "Let your arms hang straight down", "Curl without moving your elbows forward"),
+  x("concentration-curl", "Concentration curl", "Dumbbell", "biceps", "forearms", 5, [8, 12], "Rest your elbow on the inside of your thigh", "Curl up slowly", "Lower all the way, then switch arms"),
+  x("tricep-pushdown", "Triceps pushdown", "Cable", "triceps", "", 5, [10, 15], "Elbows pinned to your sides", "Push down to straight arms", "Let only your forearms move"),
+  x("overhead-extension", "Overhead triceps extension", "Dumbbell", "triceps", "", 5, [10, 15], "Hold one dumbbell with both hands", "Lower it behind your head", "Keep your elbows pointing up"),
+  x("cable-overhead-extension", "Cable overhead extension", "Cable", "triceps", "", 5, [10, 15], "Face away from the pulley", "Start with the rope behind your head", "Straighten your arms in front of you"),
+  x("skull-crusher", "Skull crusher", "Barbell", "triceps", "", 5, [8, 12], "Start with arms straight over your chest", "Bend only at the elbows", "Lower toward your forehead"),
+  x("triceps-kickback", "Triceps kickback", "Dumbbell", "triceps", "", 2.5, [10, 15], "Hinge forward with your upper arms along your sides", "Straighten your arms behind you", "Let only your forearms move"),
+  x("diamond-push-up", "Diamond push-up", "Bodyweight", "triceps chest", "frontDelts abs", 0, [6, 15], "Put your hands close together under your chest", "Keep your elbows near your sides", "Push the floor away"),
+  x("bench-dip", "Bench dip", "Bodyweight", "triceps", "chest frontDelts", 0, [8, 20], "Hands on the edge of a bench behind you", "Lower until your elbows reach 90 degrees", "Press back up to straight arms"),
+  x("wrist-curl", "Wrist curl", "Barbell", "forearms", "", 2.5, [12, 20], "Rest your forearms on your thighs, palms up", "Let the bar roll down to your fingers", "Curl your hands up as far as they go"),
+  x("reverse-wrist-curl", "Reverse wrist curl", "Barbell", "forearms", "", 2.5, [12, 20], "Rest your forearms on your thighs, palms down", "Let your hands drop", "Lift the back of your hands toward you"),
+  x("reverse-curl", "Reverse curl", "Barbell", "forearms biceps", "", 5, [8, 15], "Hold the bar with your palms down", "Keep your elbows still and your wrists straight", "Lower slowly"),
+  x("farmer-carry", "Farmer's carry", "Dumbbell", "forearms traps", "abs glutes", 5, [20, 40], "Stand tall and brace", "Take short, quick steps", "Count each step as a rep"),
+  x("dead-hang", "Dead hang", "Bodyweight", "forearms", "lats", 0, [20, 60], "Hang from a bar with straight arms", "Keep your shoulders pulled down a little", "Count each second as a rep"),
+
+  x("squat", "Back squat", "Barbell", "quads glutes", "hamstrings lowerBack adductors", 5, [5, 8], "Brace before you go down", "Sit down between your hips", "Drive up through your whole foot"),
+  x("front-squat", "Front squat", "Barbell", "quads", "glutes abs", 5, [5, 8], "Keep your elbows high", "Stay as upright as you can", "Drive up through your whole foot"),
+  x("goblet-squat", "Goblet squat", "Dumbbell", "quads glutes", "abs adductors", 5, [8, 15], "Hold the weight against your chest", "Sit down between your knees", "Keep your chest up"),
+  x("bodyweight-squat", "Bodyweight squat", "Bodyweight", "quads glutes", "hamstrings adductors", 0, [12, 25], "Feet about shoulder width", "Sit down between your hips", "Drive up through your whole foot"),
+  x("hack-squat", "Hack squat", "Machine", "quads glutes", "hamstrings adductors", 10, [8, 12], "Back and shoulders against the pads", "Lower until your thighs are level with the plate", "Push through your whole foot"),
+  x("leg-press", "Leg press", "Machine", "quads glutes", "hamstrings adductors", 10, [8, 12], "Feet about shoulder width", "Lower until knees reach 90 degrees", "Do not lock your knees hard"),
+  x("lunge", "Dumbbell lunge", "Dumbbell", "quads glutes", "hamstrings adductors", 5, [8, 12], "Take a long step", "Lower your back knee toward the floor", "Push back through your front heel"),
+  x("reverse-lunge", "Dumbbell reverse lunge", "Dumbbell", "quads glutes", "hamstrings adductors", 5, [8, 12], "Take a long step back", "Lower your back knee toward the floor", "Push through your front foot to stand up"),
+  x("walking-lunge", "Walking lunge", "Dumbbell", "quads glutes", "hamstrings adductors", 5, [8, 12], "Take a long step forward", "Lower your back knee toward the floor", "Step through with your back leg, count each leg"),
+  x("split-squat", "Bulgarian split squat", "Dumbbell", "quads glutes", "hamstrings adductors", 5, [8, 12], "Back foot on the bench", "Drop straight down", "Drive up through your front foot"),
+  x("step-up", "Dumbbell step-up", "Dumbbell", "quads glutes", "hamstrings", 5, [8, 12], "Whole foot on the box", "Drive through your front leg", "Step down slowly"),
+  x("leg-extension", "Leg extension", "Machine", "quads", "", 5, [10, 15], "Line your knees up with the hinge", "Straighten your legs fully", "Lower slowly"),
+  x("leg-curl", "Lying leg curl", "Machine", "hamstrings", "calves", 5, [10, 15], "Keep your hips on the pad", "Curl your heels toward you", "Lower slowly"),
+  x("seated-leg-curl", "Seated leg curl", "Machine", "hamstrings", "calves", 5, [10, 15], "Line your knees up with the hinge", "Pull your heels under the seat", "Let them back up slowly"),
+  x("reverse-nordic", "Reverse Nordic curl", "Bodyweight", "quads", "abs", 0, [5, 12], "Kneel on something soft and stand tall", "Lean back from the knees with your hips straight", "Squeeze your thighs to come back up"),
+  x("wall-sit", "Wall sit", "Bodyweight", "quads", "glutes", 0, [30, 90], "Back flat against a wall", "Slide down until your thighs are level", "Count each second as a rep"),
+  x("nordic-curl", "Nordic curl", "Bodyweight", "hamstrings", "calves glutes", 0, [3, 8], "Kneel with your feet held down", "Lean forward in one straight line", "Go slow, then push off the floor to come back"),
+  x("romanian-deadlift", "Romanian deadlift", "Barbell", "hamstrings glutes", "lowerBack forearms", 5, [6, 10], "Soft knees, flat back", "Push your hips back", "Stop when you feel a stretch"),
+  x("db-rdl", "Dumbbell Romanian deadlift", "Dumbbell", "hamstrings glutes", "lowerBack forearms", 5, [8, 12], "Soft knees, flat back", "Push your hips back", "Keep the weights close to your legs"),
+  x("single-leg-rdl", "Single-leg Romanian deadlift", "Dumbbell", "hamstrings glutes", "lowerBack", 5, [8, 12], "Stand on one leg with a soft knee", "Tip forward as your other leg goes back", "Keep your hips level, then switch legs"),
+  x("trap-bar-deadlift", "Trap bar deadlift", "Barbell", "quads glutes hamstrings", "traps forearms lowerBack", 10, [3, 8], "Stand in the middle of the bar", "Brace and keep your back flat", "Push the floor away and stand tall"),
+  x("sumo-deadlift", "Sumo deadlift", "Barbell", "glutes adductors quads", "hamstrings lowerBack traps", 10, [3, 6], "Wide stance, toes out", "Push your knees out", "Stand tall and squeeze"),
+  x("good-morning", "Good morning", "Barbell", "hamstrings lowerBack", "glutes", 5, [8, 12], "Bar on your upper back", "Push your hips back", "Keep your back flat"),
+  x("hip-thrust", "Hip thrust", "Barbell", "glutes", "hamstrings", 10, [8, 12], "Upper back on the bench", "Drive your hips up", "Pause at the top"),
+  x("glute-bridge", "Glute bridge", "Bodyweight", "glutes", "hamstrings", 0, [12, 20], "Feet flat and close to you", "Lift your hips", "Squeeze at the top"),
+  x("cable-kickback", "Cable glute kickback", "Cable", "glutes", "hamstrings", 5, [10, 15], "Hold on and lean forward a little", "Push your heel back without arching", "Bring it back slowly, then switch legs"),
+  x("cable-pull-through", "Cable pull-through", "Cable", "glutes hamstrings", "lowerBack", 5, [10, 15], "Face away with the rope between your legs", "Push your hips back", "Drive your hips forward and squeeze"),
+  x("cable-hip-abduction", "Cable hip abduction", "Cable", "glutes", "", 5, [12, 20], "Stand sideways to a low pulley, strap on your far ankle", "Lift that leg out to the side without leaning", "Lower it slowly, then switch legs"),
+  x("squish-the-bug", "Squish the bug", "Cable", "glutes", "", 5, [6, 8], "Pulley just below your hips, one foot a big step back. Hold the cable in the hand on your back leg's side", "Lean toward the cable and let your hips turn until your front hip stretches", "Turn your hips away and spin on your back toe. Keep your front knee still"),
+  x("hip-abduction", "Hip abduction machine", "Machine", "glutes", "", 5, [12, 20], "Sit tall with the pads outside your knees", "Push your knees apart", "Pause, then close slowly"),
+  x("side-leg-raise", "Side-lying leg raise", "Bodyweight", "glutes", "", 0, [12, 20], "Lie on your side with your legs straight", "Lift your top leg, toes facing forward", "Lower slowly, then switch sides"),
+  x("hip-adduction", "Hip adduction machine", "Machine", "adductors", "", 5, [12, 20], "Sit tall with the pads inside your knees", "Squeeze your knees together", "Open slowly"),
+  x("copenhagen-plank", "Copenhagen plank", "Bodyweight", "adductors", "obliques abs", 0, [10, 40], "Lie on your side with your top foot on a bench", "Lift your hips so your body is straight", "Count each second as a rep, then switch sides"),
+  x("kettlebell-swing", "Kettlebell swing", "Kettlebell", "glutes hamstrings", "lowerBack abs frontDelts", 5, [12, 20], "Hinge, do not squat", "Snap your hips forward", "Let the bell float to chest height"),
+  x("calf-raise", "Standing calf raise", "Dumbbell", "calves", "", 5, [10, 20], "Stand on the edge of a step", "Rise as high as you can", "Lower to a full stretch"),
+  x("single-leg-calf-raise", "Single-leg calf raise", "Bodyweight", "calves", "", 0, [8, 20], "Stand on one foot on the edge of a step and hold on to something", "Rise as high as you can", "Lower to a full stretch, then switch legs"),
+  x("seated-calf-raise", "Seated calf raise", "Machine", "calves", "", 5, [10, 20], "Pad just above your knees", "Rise as high as you can", "Pause, then lower"),
+  x("leg-press-calf-raise", "Leg press calf raise", "Machine", "calves", "", 10, [10, 20], "Only the balls of your feet on the plate", "Keep your legs almost straight", "Push with your toes, then let your heels come back"),
+  x("tib-bar-raise", "Tib bar raise", "Machine", "tibialis", "", 5, [12, 20], "Sit with your heels just past the end of the bench", "Pull your toes toward you", "Lower slowly until your toes point away"),
+  x("tibialis-raise", "Wall tibialis raise", "Bodyweight", "tibialis", "", 0, [15, 25], "Lean your back on a wall with your feet out in front", "Lift your toes as high as you can", "Lower slowly, further out is harder"),
+  x("seated-toe-raise", "Seated toe raise", "Bodyweight", "tibialis", "", 0, [15, 25], "Sit with your feet flat on the floor", "Keep your heels down and lift your toes", "Lower slowly"),
+  x("db-tib-raise", "Dumbbell tibialis raise", "Dumbbell", "tibialis", "", 5, [12, 20], "Sit with your heels just past the end of the bench", "Hold one dumbbell between your feet and pull your toes toward you", "Lower slowly until your toes point away"),
+  x("kb-tib-raise", "Kettlebell tibialis raise", "Kettlebell", "tibialis", "", 5, [12, 20], "Sit up high with the handle over the toes of one foot", "Pull your toes up toward your shin", "Lower slowly, then switch feet"),
+  x("cable-tib-raise", "Cable tibialis raise", "Cable", "tibialis", "", 5, [12, 20], "Sit on the floor with the cable strapped to the top of one foot", "Pull your toes toward you", "Let them go back slowly, then switch feet"),
+  x("heel-walk", "Heel walk", "Bodyweight", "tibialis", "", 0, [20, 40], "Stand tall and lift your toes off the floor", "Walk on your heels with small steps", "Keep your toes up and count each step as a rep"),
+
+  x("plank", "Plank", "Bodyweight", "abs", "obliques glutes", 0, [30, 90], "Elbows under your shoulders", "Squeeze your glutes and abs", "Count each second as a rep"),
+  x("side-plank", "Side plank", "Bodyweight", "obliques", "abs glutes", 0, [20, 60], "Elbow under your shoulder", "Lift your hips so your body is straight", "Count each second as a rep, then switch sides"),
+  x("sit-up", "Sit-up", "Bodyweight", "abs", "", 0, [10, 25], "Feet flat on the floor", "Curl up one bone at a time", "Lower slowly"),
+  x("crunch", "Crunch", "Bodyweight", "abs", "", 0, [12, 25], "Feet flat and hands by your head", "Lift your shoulder blades off the floor", "Lower slowly"),
+  x("bicycle-crunch", "Bicycle crunch", "Bodyweight", "abs obliques", "", 0, [16, 40], "Lift your shoulders and both feet", "Bring one elbow toward the other knee", "Switch sides slowly, count both sides"),
+  x("leg-raise", "Lying leg raise", "Bodyweight", "abs", "", 0, [10, 20], "Press your lower back down", "Lift your legs together", "Lower without arching"),
+  x("hanging-leg-raise", "Hanging leg raise", "Bodyweight", "abs", "obliques forearms", 0, [8, 15], "Hang without swinging", "Lift your legs to hip height", "Lower slowly"),
+  x("hanging-knee-raise", "Hanging knee raise", "Bodyweight", "abs", "obliques forearms", 0, [8, 20], "Hang without swinging", "Pull your knees up to your chest", "Lower slowly"),
+  x("cable-crunch", "Cable crunch", "Cable", "abs", "obliques", 5, [10, 15], "Hold the rope by your head", "Curl your ribs to your hips", "Keep your hips still"),
+  x("russian-twist", "Russian twist", "Dumbbell", "obliques", "abs", 5, [16, 30], "Lean back with a long spine", "Turn your ribs side to side", "Count both sides"),
+  x("cable-woodchop", "Cable woodchop", "Cable", "obliques", "abs", 5, [10, 15], "Stand sideways to a high pulley", "Pull down and across with straight arms", "Turn with your ribs, then switch sides"),
+  x("pallof-press", "Pallof press", "Cable", "obliques", "abs", 5, [10, 15], "Stand sideways to a pulley at chest height", "Press the handle straight out", "Don't let it turn you, then switch sides"),
+  x("ab-wheel", "Ab wheel rollout", "Bodyweight", "abs", "lats obliques", 0, [6, 12], "Start on your knees", "Roll out as far as you can hold", "Pull back with your abs"),
+  x("dead-bug", "Dead bug", "Bodyweight", "abs", "obliques", 0, [10, 20], "Lie on your back, arms and knees up", "Lower the opposite arm and leg", "Keep your lower back on the floor"),
+  x("mountain-climber", "Mountain climber", "Bodyweight", "abs", "obliques quads frontDelts", 0, [20, 40], "Start in a push-up position", "Bring one knee toward your chest", "Switch legs quickly, count both sides"),
+  x("push-up-plus", "Push-up plus", "Bodyweight", "serratus", "chest triceps frontDelts", 0, [10, 20], "Start at the top of a push-up", "Keep your arms straight and let your chest sink", "Push your shoulder blades apart"),
+  x("serratus-punch", "Serratus punch", "Dumbbell", "serratus", "chest", 5, [10, 20], "Lie down with straight arms over your chest", "Reach up so your shoulders leave the bench", "Lower only your shoulders"),
+  x("dynamic-hug", "Dynamic hug", "Cable", "serratus", "chest frontDelts", 5, [10, 20], "Pulleys at shoulder height behind you", "Bring your hands together like a big hug", "Reach as far forward as you can"),
+  // ---- Squats, lunges and jumps
+  rare("zercher-squat", "Zercher squat", "Barbell", "quads glutes", "adductors lowerBack", 5, [5, 10], "Hold the bar in the bend of your elbows, close to your body", "Sit down between your knees with your chest up", "Use a pad or a towel if the bar hurts your arms"),
+  rare("box-squat", "Box squat", "Barbell", "quads glutes", "hamstrings lowerBack adductors", 5, [3, 8], "Sit back onto the box under control", "Stay tight on the box, don't rock", "Drive up through your whole foot"),
+  rare("safety-bar-squat", "Safety bar squat", "Barbell", "quads glutes", "hamstrings lowerBack adductors", 5, [5, 10], "Hold the handles in front of you", "Keep your chest up, the bar wants to tip you forward", "Drive up through your whole foot"),
+  rare("smith-squat", "Smith machine squat", "Machine", "quads glutes", "hamstrings adductors", 5, [8, 12], "Put your feet a little in front of the bar", "Turn the bar to unhook it, and again to hook it", "Go down until your thighs are level"),
+  rare("overhead-squat", "Overhead squat", "Barbell", "quads glutes", "abs adductors frontDelts sideDelts traps lowerBack", 5, [3, 6], "Wide grip, arms locked over your head", "Keep the bar over the middle of your feet", "Start very light"),
+  rare("belt-squat", "Belt squat", "Machine", "quads glutes", "adductors", 5, [8, 15], "Wear the belt low on your hips", "Stay upright and sit down between your knees", "Your back gets a rest, your legs don't"),
+  rare("pistol-squat", "Pistol squat", "Bodyweight", "quads glutes", "hamstrings adductors", 0, [3, 8], "Hold one leg straight out in front", "Sit down slowly on the other one", "Hold on to something until you're strong enough"),
+  rare("cossack-squat", "Cossack squat", "Bodyweight", "quads glutes", "adductors hamstrings", 0, [5, 10], "Stand very wide", "Sit down to one side with the other leg straight", "Keep the heel of the bent leg on the floor"),
+  rare("sissy-squat", "Sissy squat", "Bodyweight", "quads", "", 0, [8, 15], "Hold on to something and come up on your toes", "Let your knees go forward as you lean back", "Keep a straight line from knees to shoulders"),
+  rare("jump-squat", "Jump squat", "Bodyweight", "quads glutes", "hamstrings calves", 0, [5, 10], "Sit down to about half way", "Jump as high as you can", "Land softly and sit right back down"),
+  rare("box-jump", "Box jump", "Bodyweight", "quads glutes", "hamstrings calves", 0, [3, 6], "Swing your arms and jump", "Land softly with your whole foot on the box", "Step down, don't jump down"),
+  rare("single-leg-press", "Single-leg press", "Machine", "quads glutes", "hamstrings adductors", 5, [8, 15], "One foot in the middle of the plate", "Lower until your knee is well bent", "Keep your hips flat on the seat"),
+  rare("barbell-lunge", "Barbell lunge", "Barbell", "quads glutes", "hamstrings adductors", 5, [6, 12], "Bar on your upper back like in a squat", "Step forward and drop your back knee", "Push back up through your front heel"),
+  rare("side-lunge", "Side lunge", "Dumbbell", "quads glutes", "adductors", 5, [8, 12], "Take a big step to the side", "Sit back over that foot, the other leg stays straight", "Push off to come back"),
+  rare("curtsy-lunge", "Curtsy lunge", "Dumbbell", "quads glutes", "adductors", 5, [8, 12], "Step back and across behind your other leg", "Keep your hips facing forward", "Push up through your front heel"),
+  // ---- Hips and hamstrings
+  rare("stiff-leg-deadlift", "Stiff-leg deadlift", "Barbell", "hamstrings glutes lowerBack", "adductors traps forearms", 5, [6, 12], "Keep your knees almost straight", "Lower the bar as far as your hamstrings let you", "Keep your back flat all the way"),
+  rare("rack-pull", "Rack pull", "Barbell", "glutes lowerBack", "hamstrings adductors traps forearms", 10, [3, 8], "Set the bar just above or below your knees", "Brace and keep your back flat", "Stand tall, don't lean back"),
+  rare("deficit-deadlift", "Deficit deadlift", "Barbell", "glutes lowerBack", "hamstrings quads adductors traps forearms", 10, [3, 6], "Stand on a plate or a low block", "Start with your hips a little lower than usual", "Keep your back flat, or use a lower block"),
+  rare("glute-ham-raise", "Glute-ham raise", "Bodyweight", "hamstrings", "glutes lowerBack", 0, [5, 12], "Knees just behind the pad, feet locked in", "Lower with a straight line from knees to head", "Pull yourself up with the back of your legs"),
+  rare("standing-leg-curl", "Standing leg curl", "Machine", "hamstrings", "", 5, [10, 15], "Keep your thigh against the pad", "Curl your heel toward your butt", "Lower slowly"),
+  rare("reverse-hyper", "Reverse hyperextension", "Machine", "glutes hamstrings lowerBack", "", 5, [10, 20], "Lie with your hips at the edge of the pad", "Swing your legs up until your body is straight", "Lower them slowly"),
+  rare("machine-hip-thrust", "Hip thrust machine", "Machine", "glutes", "hamstrings", 5, [8, 15], "Belt or pad across your hips", "Push up until your body is flat", "Squeeze for a second at the top"),
+  rare("single-leg-glute-bridge", "Single-leg glute bridge", "Bodyweight", "glutes", "hamstrings", 0, [8, 15], "Lie down with one foot flat, the other leg up", "Push through your heel until your hips are straight", "Keep your hips level"),
+  rare("donkey-kick", "Donkey kick", "Bodyweight", "glutes", "hamstrings adductors", 0, [12, 20], "Start on your hands and knees", "Push one heel up to the ceiling", "Don't arch your lower back"),
+  rare("machine-glute-kickback", "Glute kickback machine", "Machine", "glutes", "hamstrings", 5, [10, 15], "Chest on the pad, foot on the plate", "Push back until your leg is almost straight", "Come back slowly"),
+  rare("fire-hydrant", "Fire hydrant", "Bodyweight", "glutes", "", 0, [12, 20], "Start on your hands and knees", "Lift one knee out to the side", "Keep your back still"),
+  rare("clamshell", "Clamshell", "Bodyweight", "glutes", "", 0, [12, 20], "Lie on your side with your knees bent", "Keep your feet together and open your knees", "Don't let your hips roll back"),
+  // ---- Whole body
+  rare("power-clean", "Power clean", "Barbell", "glutes lowerBack", "quads hamstrings adductors traps forearms", 5, [1, 5], "Pull from the floor with a flat back", "Jump and shrug as the bar passes your hips", "Catch it on your shoulders with your elbows high"),
+  rare("hang-clean", "Hang clean", "Barbell", "glutes lowerBack", "quads hamstrings adductors traps forearms", 5, [2, 5], "Start with the bar just above your knees", "Jump and shrug, keep the bar close", "Catch it on your shoulders with your elbows high"),
+  rare("clean-and-jerk", "Clean and jerk", "Barbell", "glutes quads lowerBack", "hamstrings adductors traps frontDelts triceps forearms", 5, [1, 3], "Clean the bar to your shoulders", "Dip, then drive it up with your legs", "Lock your arms and stand still"),
+  rare("snatch", "Snatch", "Barbell", "glutes quads lowerBack", "hamstrings adductors traps forearms calves", 5, [1, 3], "Wide grip, flat back", "Jump, shrug and pull yourself under the bar", "Catch it over your head with straight arms"),
+  rare("thruster", "Thruster", "Barbell", "quads glutes frontDelts", "adductors triceps sideDelts hamstrings lowerBack calves", 5, [5, 12], "Start with the bar on your shoulders", "Squat down, then drive up fast", "Use that speed to press it over your head"),
+  rare("turkish-get-up", "Turkish get-up", "Kettlebell", "abs obliques frontDelts glutes", "sideDelts rearDelts quads hamstrings traps lats", 5, [1, 5], "Keep your eyes on the weight and your arm straight", "Elbow, hand, hips up, knee, stand", "Go back down the same way, slowly"),
+  rare("burpee", "Burpee", "Bodyweight", "quads chest", "triceps frontDelts glutes abs calves", 0, [5, 15], "Hands down, jump your feet back", "Chest to the floor, then push up", "Jump your feet in and jump up"),
+  rare("sled-push", "Sled push", "Machine", "quads glutes calves", "adductors abs frontDelts", 10, [10, 40], "Lean in with straight arms and a flat back", "Drive with short, strong steps", "Count your steps as reps"),
+  // ---- Chest and shoulders
+  rare("floor-press", "Floor press", "Barbell", "chest", "triceps frontDelts", 5, [5, 10], "Lie on the floor under the rack", "Lower until your upper arms touch the floor", "Pause, then press"),
+  rare("db-floor-press", "Dumbbell floor press", "Dumbbell", "chest", "triceps frontDelts", 5, [8, 12], "Lie on the floor with your knees bent", "Lower until your upper arms touch the floor", "Press up and together"),
+  rare("smith-bench", "Smith machine bench press", "Machine", "chest", "triceps frontDelts", 5, [8, 12], "Set the bench so the bar comes down to mid chest", "Turn the bar to unhook it", "Set the safety stops just above your chest"),
+  rare("smith-incline", "Smith machine incline press", "Machine", "chest frontDelts", "triceps", 5, [8, 12], "Set the bench to about 30 to 45 degrees", "The bar should come down to your upper chest", "Turn the bar to unhook it"),
+  rare("decline-db-press", "Decline dumbbell press", "Dumbbell", "chest", "triceps frontDelts", 5, [8, 12], "Hook your legs under the pads", "Lower to the sides of your lower chest", "Press up and together"),
+  rare("landmine-press", "Landmine press", "Barbell", "frontDelts", "triceps chest", 5, [8, 12], "Hold the end of the bar at your shoulder", "Press up and forward", "Let your shoulder blade move with it"),
+  rare("low-cable-fly", "Low-to-high cable fly", "Cable", "chest frontDelts", "biceps", 5, [10, 15], "Set the pulleys low", "Sweep your hands up to chin height", "Keep a soft bend in your elbows"),
+  rare("high-cable-fly", "High-to-low cable fly", "Cable", "chest", "frontDelts", 5, [10, 15], "Set the pulleys high", "Sweep your hands down to your hips", "Keep a soft bend in your elbows"),
+  rare("machine-dip", "Dip machine", "Machine", "chest triceps", "frontDelts", 5, [8, 15], "Sit tall with the handles by your sides", "Push down until your arms are straight", "Come up slowly"),
+  rare("pike-push-up", "Pike push-up", "Bodyweight", "frontDelts", "triceps sideDelts chest", 0, [5, 12], "Hips high, body in an upside-down V", "Lower the top of your head toward the floor", "Push back up and away"),
+  rare("z-press", "Z press", "Barbell", "frontDelts", "triceps sideDelts chest traps", 5, [5, 10], "Sit on the floor with straight legs", "Stay tall, there's nothing to lean on", "Press straight up"),
+  rare("machine-lateral-raise", "Machine lateral raise", "Machine", "sideDelts", "traps", 5, [10, 15], "Line your shoulders up with the machine's hinge", "Push out with your elbows", "Stop at shoulder height"),
+  rare("cable-rear-delt-fly", "Cable rear delt fly", "Cable", "rearDelts", "upperBack traps", 5, [12, 20], "Cross the cables, left hand on the right one", "Open your arms wide with soft elbows", "Come back slowly"),
+  // ---- Back
+  rare("pendlay-row", "Pendlay row", "Barbell", "upperBack lats", "biceps rearDelts traps lowerBack", 5, [4, 8], "Back flat and level with the floor", "Pull the bar fast to your lower chest", "Set it down on the floor every rep"),
+  rare("meadows-row", "Meadows row", "Barbell", "lats upperBack", "biceps rearDelts traps", 5, [8, 12], "Stand next to the end of a landmine bar", "Rest your free arm on your knee", "Pull your elbow up and back"),
+  rare("seal-row", "Seal row", "Barbell", "upperBack lats", "biceps rearDelts traps forearms", 5, [6, 12], "Lie face down on a high bench", "Pull the bar up to the bench", "Lower until your arms are straight"),
+  rare("one-arm-pulldown", "One-arm lat pulldown", "Cable", "lats", "biceps upperBack", 5, [8, 15], "Start with your arm all the way up", "Pull your elbow down to your side", "Keep your body still"),
+  rare("one-arm-cable-row", "One-arm cable row", "Cable", "upperBack lats", "biceps rearDelts traps", 5, [8, 15], "Let your shoulder reach forward", "Pull your elbow back past your side", "Don't twist to help"),
+  rare("assisted-pull-up", "Assisted pull-up", "Machine", "lats", "upperBack biceps traps", 5, [6, 12], "Kneel or stand on the pad", "More weight on the stack makes it easier", "Get your chin over the bar"),
+  rare("neutral-grip-pull-up", "Neutral-grip pull-up", "Bodyweight", "lats", "biceps upperBack traps", 5, [5, 10], "Palms facing each other", "Start from a full hang", "Get your chin over your hands"),
+  rare("muscle-up", "Muscle-up", "Bodyweight", "lats chest triceps", "biceps forearms frontDelts rearDelts", 0, [1, 5], "Pull fast and high, to your chest", "Lean over the bar", "Push up to straight arms"),
+  // ---- Arms and carries
+  rare("ez-bar-curl", "EZ-bar curl", "Barbell", "biceps", "forearms", 5, [8, 12], "Hold the angled part of the bar", "Keep your elbows at your sides", "Lower all the way"),
+  rare("spider-curl", "Spider curl", "Dumbbell", "biceps", "forearms", 5, [8, 15], "Lie face down on an incline bench", "Let your arms hang straight down", "Curl without swinging"),
+  rare("bayesian-curl", "Bayesian curl", "Cable", "biceps", "forearms", 5, [10, 15], "Face away from a low pulley", "Start with your arm behind you", "Curl without letting your elbow drift forward"),
+  rare("zottman-curl", "Zottman curl", "Dumbbell", "biceps", "forearms", 5, [8, 12], "Curl up with your palms up", "Turn your palms down at the top", "Lower slowly"),
+  rare("machine-curl", "Machine curl", "Machine", "biceps", "forearms", 5, [10, 15], "Put your upper arms flat on the pad", "Curl all the way up", "Lower until your arms are almost straight"),
+  rare("rope-pushdown", "Rope pushdown", "Cable", "triceps", "", 5, [10, 15], "Keep your elbows at your sides", "Push down and pull the rope apart", "Come up slowly"),
+  rare("db-skull-crusher", "Dumbbell skull crusher", "Dumbbell", "triceps", "", 5, [8, 12], "Lie down with straight arms", "Bend only your elbows, weights go beside your head", "Straighten without moving your upper arms"),
+  rare("suitcase-carry", "Suitcase carry", "Dumbbell", "obliques forearms", "abs traps", 5, [20, 60], "Hold one heavy weight at your side", "Walk tall, don't lean", "Count your steps, then switch hands"),
+  // ---- Core
+  rare("reverse-crunch", "Reverse crunch", "Bodyweight", "abs", "obliques", 0, [10, 20], "Lie down with your knees over your hips", "Curl your hips up off the floor", "Lower slowly, don't swing"),
+  rare("v-up", "V-up", "Bodyweight", "abs", "obliques", 0, [8, 15], "Lie flat with your arms over your head", "Lift your arms and legs together", "Touch your toes, then lower slowly"),
+  rare("toes-to-bar", "Toes-to-bar", "Bodyweight", "abs", "obliques lats forearms", 0, [5, 12], "Hang from a bar", "Lift your feet until they touch it", "Lower under control"),
+  rare("hollow-hold", "Hollow hold", "Bodyweight", "abs", "obliques", 0, [20, 60], "Press your lower back into the floor", "Lift your shoulders and legs a little", "Count each second as a rep"),
+  rare("flutter-kick", "Flutter kicks", "Bodyweight", "abs", "obliques", 0, [20, 60], "Press your lower back into the floor", "Lift both legs a little", "Kick up and down with small, quick moves"),
+  rare("bird-dog", "Bird dog", "Bodyweight", "lowerBack abs", "glutes", 0, [8, 15], "Start on your hands and knees", "Reach out one arm and the opposite leg", "Keep your hips level"),
+  rare("decline-sit-up", "Decline sit-up", "Bodyweight", "abs", "obliques", 5, [8, 20], "Hook your feet under the pads", "Curl up one bit of your back at a time", "Lower slowly"),
+  rare("side-bend", "Dumbbell side bend", "Dumbbell", "obliques", "", 5, [10, 20], "Hold one weight at your side", "Bend toward it, then stand up straight", "Finish one side, then switch"),
+  rare("machine-crunch", "Ab crunch machine", "Machine", "abs", "obliques", 5, [10, 20], "Hold the handles, back on the pad", "Curl your ribs toward your hips", "Come back slowly"),
+  rare("l-sit", "L-sit", "Bodyweight", "abs", "obliques quads triceps frontDelts chest", 0, [10, 30], "Push yourself up on bars or handles", "Hold your legs straight out in front", "Count each second as a rep"),
+];
+
+/** Cardio is logged as time and distance, not sets. Each kind also exists in the phone's health app, so it can come in from a watch. */
+                                                                                                                                                                             
+const cardio = (kind            , name        , also        , primary        , secondary        , ...cues          )           => ({ ...x(`cardio-${kind}`, name, "Machine", primary, secondary, 5, [1, 1], ...cues), cardio: kind, also });
+const CARDIO             = [
+  cardio("run", "Outdoor run", "running outside jog jogging", "quads calves", "hamstrings glutes", "Stand tall and lean forward a little from the ankles", "Land with your foot under you, not out in front", "Go easy enough that you could still talk"),
+  cardio("treadmill", "Treadmill run", "running indoor jog jogging", "quads calves", "hamstrings glutes", "Clip on the safety key, then start slow", "Run in the middle of the belt with your hands off the rails", "Slow down for a few minutes before you stop"),
+  cardio("walk", "Walking", "walk treadmill", "calves glutes", "quads hamstrings", "Look ahead and keep your shoulders loose", "Swing your arms and push off your toes", "Speed up or find a hill to make it harder"),
+  cardio("row", "Rowing", "rower row erg machine", "quads upperBack lats", "hamstrings glutes biceps", "Push with your legs first, then lean back, then pull", "Bring the handle to the bottom of your ribs", "Go back in the other order: arms, body, legs"),
+  cardio("elliptical", "Elliptical", "cross trainer", "quads glutes", "hamstrings calves", "Stand up straight with your whole foot on the pedal", "Push and pull the handles along with your legs", "Add resistance before you add speed"),
+  cardio("bike", "Cycling", "bike biking ride road outside", "quads glutes", "hamstrings calves", "Set the seat so your knee stays a little bent at the bottom", "Keep your back flat and your grip light", "Pedal in smooth circles, not stomps"),
+  cardio("stairs", "Stair climber", "stairs stairmaster stepper", "glutes quads", "calves hamstrings", "Stand tall and don't lean on the rails", "Put your whole foot on each step", "Pick a speed you can hold, then add to it"),
+  cardio("incline", "Incline walk", "treadmill walking hill 12 3 30", "glutes calves", "hamstrings quads", "Set the incline first, then bring up the speed", "Let go of the rails. If you can't, lower the incline", "Lean forward a little from the ankles"),
+  cardio("spin", "Indoor bike", "stationary bike spin spinning cycling peloton zwift trainer", "quads glutes", "hamstrings calves", "Set the seat so your knee stays a little bent at the bottom", "Add resistance until you stop bouncing in the seat", "Keep your shoulders loose and your grip light"),
+  cardio("airbike", "Air bike", "assault bike fan bike echo", "quads glutes", "hamstrings triceps upperBack", "Push and pull the handles along with your legs", "Sit tall and keep your chest up", "It gets harder the faster you go, so start slower than you think"),
+  cardio("ski", "Ski machine", "skierg ski erg", "lats triceps", "abs glutes hamstrings", "Reach up tall, then pull down with your whole body", "Bend at the hips and finish with your hands by your thighs", "Stand back up while your arms rise"),
+  cardio("rope", "Jump rope", "skipping rope double unders", "calves", "quads forearms", "Turn the rope with your wrists, not your arms", "Jump just high enough to clear the rope", "Land softly on the balls of your feet"),
+  cardio("bag", "Heavy bag", "boxing punching bag kickboxing", "frontDelts triceps", "chest obliques calves", "Wrap your hands and wear gloves", "Turn your hips and back foot into each punch", "Bring your hand straight back to your chin"),
+  cardio("hike", "Hiking", "hike trail mountain ruck", "glutes quads", "calves hamstrings", "Take short steps on the way up", "Go down slowly with your knees a little bent", "Bring more water than you think you need"),
+  cardio("swim", "Swimming", "swim laps pool freestyle", "lats chest", "triceps frontDelts upperBack", "Look down, so your hips stay up", "Reach long, then pull straight back", "Breathe out while your face is in the water"),
+];
+/** Works for a cardio kind written down by any version of the app. */
+const cardioOf = (kind        )           => CARDIO.find((e) => e.cardio === kind) ?? CARDIO[0];
+const byId = new Map([...EXERCISES, ...CARDIO].map((e) => [e.id, e]));
+const exerciseById = (id        ) => byId.get(id);
+/** Where an exercise sits in the list: cardio comes after the muscle groups. */
+                                       
+const sectionOf = (e          )          => (e.cardio ? "Cardio" : groupOf(e));
+const groupOf = (e          )        =>
+  (Object.keys(GROUPS)           ).find((g) => (GROUPS[g]                     ).includes(e.primary[0])) ?? "Core";
+
+/** The exercise list for a section, a muscle and the parts of it you picked, best matches first. */
+function pickList(from            , g                 , m               , parts        , text = "")             {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean), want = parts.filter((p) => partsOf(m).some(([x]) => x === p));
+  // How well it fits: the main muscle first, then ones made for the parts you want, then ones that only work them too. One you made without parts comes after the ones we know fit.
+  const score = (e          ) => { if (!m) return 0; const own = partsIn(e, m), top = focusOf(e, m), fit = want.reduce((a, p) => a + (top.includes(p) ? 1 : own.includes(p) ? 0.5 : 0), 0); return (e.primary.includes(m) ? 0 : 10) + (want.length ? (e.parts?.length ? 3 - fit + top.filter((p) => !want.includes(p)).length * 0.1 : 5) : 0); };
+  return from.filter((e) => (g === "All" || (g === "Cardio" || e.cardio ? sectionOf(e) === g : (GROUPS[g]                     ).some((x) => e.primary.includes(x))))
+    && (!m || e.primary.includes(m) || e.secondary.includes(m)) && (!m || !want.length || partsIn(e, m).some((p) => want.includes(p)))
+    && words.every((w) => `${e.name} ${e.also ?? ""} ${e.cardio ? "" : e.equipment} ${e.primary.map((x) => `${MUSCLES[x]} ${PLAIN[x]} ${SAID[x]} ${partsIn(e, x).map((p) => `${(PARTS[x                      ]                                 )[p]} ${focusOf(e, x).includes(p) || !focusOf(e, x).length ? `${PART_PLACE[p]} ${PLAIN_PARTS[p]} ${PART_SAID[p] ?? ""}` : ""}`).join(" ")}`).join(" ")} ${sectionOf(e)}`.toLowerCase().includes(w))).sort((a, b) => score(a) - score(b));
+}
+
+const MOVES = ["squat", "press", "curl", "row", "raise", "deadlift", "fly", "extension", "pulldown", "pushdown", "pullup", "chinup", "pushup", "lunge", "dip", "crunch", "plank", "thrust", "shrug", "kickback", "stepup"];
+const words = (s        ) => s.toLowerCase().replace(/-| (?=ups?\b)/g, "").match(/[a-z]+/g)?.map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w)) ?? [];
+/** An exercise someone made borrows the picture of the closest built-in one, but only if it's the same kind of movement for the same muscle. */
+function lookalike(e          )                       {
+  const mine = words(e.name), moves = mine.filter((w) => MOVES.includes(w)); let best                      , top = 0;
+  for (const x of EXERCISES) {
+    const theirs = words(x.name), same = x.primary.filter((m) => e.primary.includes(m)).length;
+    if (!same || !moves.some((w) => theirs.includes(w))) continue;
+    const score = theirs.filter((w) => mine.includes(w)).length * 2 + (x.equipment === e.equipment ? 3 : 0) + same;
+    if (score > top) { top = score; best = x; }
+  }
+  return best;
+}
+
+Object.assign(E, { MUSCLES, EVERYDAY, PARTS, partsOf, isPart, PART_PLACE, PART_NOTES, readParts, partsIn, focusOf, muscleName, focusLine, NAMES, GROUPS, weighs, sideOf, EXERCISES, CARDIO, cardioOf, exerciseById, sectionOf, groupOf, pickList, lookalike }); })();
+(() => { const {  } = E;
+// Progressive overload: what to lift next, what counts as a record, and what the coach says.
+                                                          
+
+/** Weight is always kg inside the app. Screens convert to lb. */
+                                                    
+                                                                                                                      
+                     
+                                                     
+                               
+                                                                                           
+
+const LB = 0.45359237;
+const toUnit = (kg        , u      ) => (u === "lb" ? kg / LB : kg);
+const fromUnit = (v        , u      ) => (u === "lb" ? v * LB : v);
+const isMultiple = (v        , of        ) => Math.abs(v / of - Math.round(v / of)) < 1e-4;
+/** Was this weight entered in this unit? 220 lb is 99.79032 kg, which nobody types. */
+const enteredIn = (kg        , u      ) => isMultiple(toUnit(kg, u), 0.01);
+const showWeight = (kg        , u      ) => { const places = enteredIn(kg, u) ? 100 : 10; return String(Math.round(toUnit(kg, u) * places) / places); };
+const other = (u      )       => (u === "lb" ? "kg" : "lb");
+/** The unit a set was done in, so a 220 lb set still says 220 lb after the exercise moves to kg. */
+const doneIn = (kg        , u      )       => (!enteredIn(kg, u) && enteredIn(kg, other(u)) ? other(u) : u);
+const weightText = (kg        , u      ) => { const d = doneIn(kg, u); return `${showWeight(kg, d)} ${d}`; };
+/** The same weight in the other unit, exactly converted: 220 lb gives "99.8 kg". */
+const converted = (kg        , u      ) => { const o = other(doneIn(kg, u)); return `${showWeight(kg, o)} ${o}`; };
+/** "15", or "15 + 5 + 5 + 4" for a myo-rep set. */
+const repsText = (s                                    ) => [s.reps, ...(s.minis ?? [])].join(" + ");
+/** "220 x 8", or "220 lb x 8, 100 kg x 5" when a list has both units in it. */
+const setTexts = (sets          , u      , all = sets) => { const plain = all.every((s) => s.weight < EPS || doneIn(s.weight, u) === u); return sets.map((s) => (s.weight < EPS ? repsText(s) : `${plain ? showWeight(s.weight, u) : weightText(s.weight, u)} x ${repsText(s)}`)); };
+
+/** Closest weight you could really load: 220 lb becomes 100 kg. Weights already in this unit stay as they are. */
+const loadable = (kg        , u      , ex                          ) => (kg < EPS || enteredIn(kg, u) ? kg : roundTo(kg, u, ex));
+const remap = (h           , f                        )            => h.map((s) => ({ ...s, sets: s.sets.map((x) => ({ weight: f(x.weight), reps: x.reps })) }));
+/** What a record has to beat after changing units: the real weight or its closest match, whichever is heavier. So 100 kg after 220 lb is a tie, and 88 kg never beats 195 lb. */
+const toBeat = (h           , u      , ex                          ) => remap(h, (kg) => Math.max(kg, loadable(kg, u, ex)));
+
+const EPS = 0.02;
+/** Estimated one-rep max (Epley). Unreliable past 12 reps, so it is capped there. */
+const e1rm = (s        ) => (s.reps < 1 ? 0 : s.reps === 1 ? s.weight : s.weight * (1 + Math.min(s.reps, 12) / 30));
+/** Reps at another weight that take about the same effort as this set: 150 for 20 is like 155 for 18. */
+const sameEffort = (s        , weight        ) => (weight < EPS ? 0 : Math.max(0, Math.floor(30 * ((s.weight * (1 + s.reps / 30)) / weight - 1) + 1e-6)));
+const total = (n          ) => n.reduce((a, b) => a + b, 0);
+/** Everything moved, in kg. With a dumbbell in each hand, both count. */
+const volume = (sets          , pair = false) => sets.reduce((t, s) => t + s.weight * (s.reps + total(s.minis ?? [])), 0) * (pair ? 2 : 1);
+
+/** A myo-rep set: one hard set, then mini-sets after short rests. open = still adding mini-sets. match = go until the mini-sets add up to the first set. */
+                                                                       
+const MYO_REST = 15;
+/** Reads what was saved with a set. Anything unreadable counts as a normal set. */
+function readMyo(saved                           )             {
+  if (!saved) return null;
+  try { const d = JSON.parse(saved); return d && typeof d === "object" && Array.isArray(d.minis) ? { minis: cleanMinis(d.minis), ...(d.match ? { match: true } : {}), ...(d.open ? { open: true } : {}) } : null; } catch { return null; }
+}
+const cleanMinis = (x         )           => (Array.isArray(x) ? x.filter((n) => typeof n === "number" && n >= 1 && n <= 1000).slice(0, 40).map(Math.round) : []);
+/** Reps still to go before the mini-sets add up to the first set. */
+const leftToMatch = (first        , minis          ) => Math.max(0, first - total(minis));
+/** The mini-set to suggest: the same as your last one, or 5 to start. With match on, never more than what is left. */
+function nextMini(first        , m     ) {
+  const n = m.minis.at(-1) ?? Math.max(1, Math.min(5, first)), left = leftToMatch(first, m.minis);
+  return m.match && left ? Math.min(n, left) : n;
+}
+
+const allSets = (h           ) => h.flatMap((s) => s.sets).filter((s) => s.reps > 0);
+const heaviest = (h           ) => allSets(h).reduce((m, s) => Math.max(m, s.weight), 0);
+/** Most reps ever done at this weight or more. */
+const bestRepsAt = (h           , weight        ) => allSets(h).filter((s) => s.weight >= weight - EPS).reduce((m, s) => Math.max(m, s.reps), 0);
+
+/** A record needs something to beat, so the first time you do a lift never counts as one. */
+function checkPR(history           , set        )            {
+  if (set.reps < 1 || !allSets(history).length) return null;
+  const top = heaviest(history);
+  if (set.weight > top + EPS) return { kind: "weight", weight: set.weight, reps: set.reps, before: top };
+  const reps = bestRepsAt(history, set.weight);
+  if (set.reps > reps) return { kind: "reps", weight: set.weight, reps: set.reps, before: reps };
+  return null;
+}
+
+/** The record a set broke, if any. past = earlier workouts, today = sets already done in this one. A first-ever session has nothing to beat, however many sets it has. */
+function ratePR(past           , today          , set        , unit      , ex                          )            {
+  if (!past.length) return null;
+  const real = today.length ? [...past, { at: Date.now(), sets: today }] : past, pr = checkPR(toBeat(real, unit, ex), { weight: set.weight, reps: set.reps });
+  if (pr?.kind === "weight") pr.before = heaviest(real);
+  return pr;
+}
+
+/** Fewest reps at this weight that would set a record. */
+function repsForPR(history           , weight        )                {
+  if (!allSets(history).length) return null;
+  return weight > heaviest(history) + EPS ? 1 : bestRepsAt(history, weight) + 1;
+}
+
+                                                                                                                           
+
+/** Double progression: add reps until every set tops the range, then add weight and aim for the same effort, never under the range. */
+function nextTarget(ex          , history           , unit      )       {
+  const [lo, hi] = ex.reps;
+  const past = remap(history, (kg) => loadable(kg, unit, ex)).filter((s) => s.sets.some((x) => x.reps > 0)).sort((a, b) => b.at - a.at);
+  if (!past.length) return { weight: 0, reps: lo, why: "first" };
+  const working = (s         ) => { const top = Math.max(...s.sets.map((x) => x.weight)); return { top, sets: s.sets.filter((x) => x.weight >= top - EPS && x.reps > 0) }; };
+  const last = working(past[0]);
+  const jump = unit === "kg" ? (ex.step >= 10 ? 5 : ex.step >= 5 ? 2.5 : ex.step ? 1 : 0) : ex.step * LB;
+  const low = Math.min(...last.sets.map((s) => s.reps)), high = Math.max(...last.sets.map((s) => s.reps));
+  if (low >= hi && jump && last.top > 0) { const weight = isMultiple(toUnit(last.top + jump, unit), 0.25) ? last.top + jump : roundTo(last.top + jump, unit, ex); return { weight, reps: Math.max(lo, sameEffort({ weight: last.top, reps: low }, weight)), why: "add-weight" }; }
+  const prev = past[1] && working(past[1]);
+  if (prev && high < lo && prev.sets.every((s) => s.reps < lo) && Math.abs(prev.top - last.top) < EPS && last.top > 0) return { weight: roundTo(last.top * 0.9, unit, ex), reps: lo, why: "back-off" };
+  // Every set aims one rep above the same set last time, so the first one is usually a shot at a PR.
+  return { weight: last.top, reps: low + 1, why: "add-rep", each: last.sets.map((s) => (s.reps > hi ? s.reps : s.reps + 1)) };
+}
+function roundTo(kg        , u      , { equipment: e }                          ) {
+  const v = toUnit(kg, u), inc = u === "lb" ? (e === "Barbell" ? 5 : 2.5) : e === "Kettlebell" ? 2 : e !== "Barbell" && v < 10 ? 1 : 2.5;
+  return fromUnit(Math.max(inc, Math.round(v / inc) * inc), u);
+}
+
+/** The one line shown when an exercise starts. `weight` is what is typed in right now, if anything. `mark` names the unit, for places that don't show it. */
+function coachLine(ex          , before           , unit      , weight         , mark = false)         {
+  const history = remap(before, (kg) => loadable(kg, unit, ex)), say = (kg        ) => `${showWeight(kg, unit)}${mark ? ` ${unit}` : ""}`;
+  const past = [...history].filter((s) => s.sets.some((x) => x.reps > 0)).sort((a, b) => b.at - a.at);
+  if (!past.length) {
+    const [lo, hi] = ex.reps; if (ex.equipment !== "Bodyweight") return `First time here. Pick a weight you can lift for ${lo} to ${hi} clean reps.`;
+    return ex.cues.some((c) => c.startsWith("Count each second")) ? `First time here. Hold it for ${lo} to ${hi} seconds.` : `First time here. Aim for ${lo} to ${hi} clean reps.`;
+  }
+  const best = past[0].sets.reduce((m, s) => (e1rm(s) > e1rm(m) || (e1rm(s) === e1rm(m) && s.reps > m.reps) ? s : m));
+  const body = best.weight < EPS;
+  const last = body ? `Last time you got ${best.reps}.` : `Last time you did ${say(best.weight)} for ${best.reps}.`;
+  const plan = nextTarget(ex, before, unit);
+  const w = weight ?? plan.weight;
+  if (weight == null && plan.why === "back-off") return `${last} Drop to ${say(plan.weight)} today and build back up.`;
+  const real = toBeat(before, unit, ex), need = repsForPR(real, w) ;
+  // What counts as a PR can be far from what you really lift: after 150 for 20, one rep at 155 is a PR but a silly goal. So the goal follows the reps you did last time.
+  const there = bestRepsAt(real.filter((s) => s.at === past[0].at), w), planned = plan.why === "add-weight" && Math.abs(plan.weight - w) < EPS;
+  const goal = there ? there + 1 : planned ? plan.reps : Math.max(1, sameEffort(best, w)), at = w < EPS || Math.abs(w - best.weight) < EPS ? "" : ` at ${say(w)}`;
+  if (need === 1 && goal === 1) return `${last} Any clean rep${at} is a PR.`;
+  if (need > goal + 1) return `${last} Aim for ${goal}${at}. The PR is ${need - 1}.`;
+  return need < goal ? `${last} Aim for ${goal}${at} for a PR.` : `${last} Get ${need}${at} for a PR.`;
+}
+
+/** Plates for one side, biggest first. `left` is what the plates on hand cannot make. */
+function plates(total        , bar        , available          )                                   {
+  let rest = Math.round(((total - bar) / 2) * 1000) / 1000;
+  const side           = [];
+  if (rest <= 0) return { side, left: Math.max(0, bar - total) && 0 };
+  for (const p of [...available].sort((a, b) => b - a)) while (rest >= p - 1e-6) { side.push(p); rest = Math.round((rest - p) * 1000) / 1000; }
+  return { side, left: Math.round(rest * 2 * 100) / 100 };
+}
+/** What the bar weighs with these plates on each side. */
+const barTotal = (bar        , side          ) => Math.round((bar + 2 * side.reduce((a, p) => a + p, 0)) * 100) / 100;
+/** The most plates that fit on one side. */
+const FULL = 10;
+/** One more plate on each side, heaviest against the collar. Your own plates stay as they are: two 25s never turn into a 45 and a 5. */
+const addPlate = (side          , p        ) => (side.length >= FULL ? side : [...side, p].sort((a, b) => b - a));
+const PLATES                                                 = { lb: { bar: 45, sizes: [45, 35, 25, 10, 5, 2.5] }, kg: { bar: 20, sizes: [25, 20, 15, 10, 5, 2.5, 1.25] } };
+
+const FLAMES = [[1, "First flame"], [5, "Kindling"], [10, "Campfire"], [25, "Bonfire"], [50, "Wildfire"], [100, "Inferno"], [250, "Supernova"]]         ;
+function flameLevel(prs        ) {
+  const i = FLAMES.findLastIndex(([n]) => prs >= n);
+  const next = FLAMES[i + 1];
+  return { level: i + 1, name: i < 0 ? "Not lit yet" : FLAMES[i][1], next: next ? { at: next[0], name: next[1] } : null };
+}
+
+                                                                                              
+/** How big the flame burns: grows toward your best, sparks when you match it, then grows with how far you beat it. */
+function heat(history           , set        )       {
+  if (!allSets(history).length || set.reps < 1) return { size: 0.3, stage: "cold" };
+  const top = heaviest(history);
+  if (set.weight > top + EPS) { const over = top > 0 ? (set.weight - top) / top : 0; return over > 0.05 ? { size: 1, stage: "huge" } : over > 0.025 ? { size: 0.85, stage: "big" } : { size: 0.7, stage: "pr" }; }
+  const best = bestRepsAt(history, set.weight), over = set.reps - best;
+  if (over >= 3) return { size: 1, stage: "huge" };
+  if (over === 2) return { size: 0.85, stage: "big" };
+  if (over === 1) return { size: 0.7, stage: "pr" };
+  if (over === 0) return { size: 0.56, stage: "spark" };
+  const near = set.reps / best;
+  return { size: 0.28 + 0.24 * near, stage: near >= 0.6 ? "near" : "cold" };
+}
+const HEAT_WORDS                                = { cold: "Warming up", near: "Getting close", spark: "Matched it", pr: "New PR", big: "Big PR", huge: "Crushed it" };
+
+Object.assign(E, { LB, toUnit, fromUnit, showWeight, doneIn, weightText, converted, repsText, setTexts, loadable, toBeat, e1rm, sameEffort, volume, MYO_REST, readMyo, cleanMinis, leftToMatch, nextMini, heaviest, bestRepsAt, checkPR, ratePR, repsForPR, nextTarget, coachLine, plates, barTotal, FULL, addPlate, PLATES, FLAMES, flameLevel, heat, HEAT_WORDS }); })();
+(() => { const { clock } = E;
+// Cardio: runs, walks, rowing and so on. You type it in, or it comes from a watch or a running app through Apple Health or Health Connect,
+// because Garmin and Strava both send it there for free.
+
+                                       
+                                                 
+
+/** workout_id is there when you logged it as part of a workout. */
+                                                                                                                                           
+/** One as the phone's health app has it. app = which app wrote it. */
+                                                                                                                          
+
+const sourceName = (app        , name        ) => (/garmin/i.test(app) ? "Garmin" : /strava/i.test(app) ? "Strava" : name.trim());
+/** These count time, not distance. */
+const hasDistance = (kind            ) => !["stairs", "rope", "bag"].includes(kind);
+const erg = (kind            ) => kind === "row" || kind === "ski", rides = (kind            ) => ["bike", "spin", "airbike"].includes(kind);
+/** Rowers and ski machines count meters, and pools are in yards or meters. For the rest it's miles for people who lift in pounds, kilometers for kilos. */
+const distanceUnit = (kind            , u      ) => (erg(kind) ? "m" : kind === "swim" ? (u === "lb" ? "yd" : "m") : u === "lb" ? "mi" : "km");
+const METERS = { m: 1, yd: 0.9144, mi: 1609.344, km: 1000 }, whole = (kind            ) => erg(kind) || kind === "swim";
+const distance = (meters        , kind            , u      ) => meters / METERS[distanceUnit(kind, u)];
+const toMeters = (v        , kind            , u      ) => v * METERS[distanceUnit(kind, u)];
+const distanceText = (meters        , kind            , u      ) => `${whole(kind) ? Math.round(distance(meters, kind, u)).toLocaleString() : distance(meters, kind, u).toFixed(2)} ${distanceUnit(kind, u)}`;
+/** How many decimals you type a distance with. */
+const decimals = (kind            ) => (whole(kind) ? 0 : 2);
+/** How fast: seconds for a mile, 500 m or 100 yd, where less is better, or miles an hour on a bike. null without a real distance. */
+function paceOf({ kind, secs, meters }                                          , u      )                                                     {
+  if (meters < 50 || secs < 1 || !hasDistance(kind)) return null;
+  const far = distance(meters, kind, u);
+  if (rides(kind)) return { v: (far * 3600) / secs, speed: true, unit: u === "lb" ? "mph" : "km/h" };
+  const per = erg(kind) ? 500 : kind === "swim" ? 100 : 1;
+  return { v: (secs * per) / far, speed: false, unit: `/${per > 1 ? per : ""}${distanceUnit(kind, u)}` };
+}
+/** "9:04 /mi", "2:05 /500m" for rowing, "2:10 /100yd" for swimming, "15.2 mph" for cycling. Empty without a real distance. */
+function paceText(c                                          , u      )         { const p = paceOf(c, u); return !p ? "" : `${p.speed ? p.v.toFixed(1) : clock(Math.round(p.v))} ${p.unit}`; }
+/** "28:12, 3.11 mi, 9:04 /mi" */
+const cardioText = (c                                          , u      ) => [clock(c.secs), c.meters > 0 ? distanceText(c.meters, c.kind, u) : "", paceText(c, u)].filter(Boolean).join(", ");
+
+// ---- records and the coach
+                                                                   
+/** The distances people compare times on. */
+const RACES                                                  = { run: [["1 mile", 1609.344], ["5K", 5000], ["10K", 10000], ["Half marathon", 21097.5], ["Marathon", 42195]], row: [["500 m", 500], ["2,000 m", 2000], ["5,000 m", 5000], ["10,000 m", 10000]] };
+const racesOf = (k            ) => (k === "treadmill" ? RACES.run  : k === "ski" ? RACES.row  : RACES[k] ?? []);
+/** Your time over a distance, from the average pace of the whole thing. A 5K that a watch measured as 4.97 km still counts. */
+const timeFor = (c      , far        ) => (c.meters >= far * 0.99 ? Math.round(c.secs * Math.min(1, far / c.meters)) : null);
+                                                                                                       
+/** Your best of one kind of cardio: farthest, longest, and the fastest over each known distance. Whoever did it first keeps the record. */
+function bestsOf(log        , kind            , u      )         {
+  const old = log.filter((c) => c.kind === kind).sort((a, b) => a.at - b.at), out         = [];
+  const add = (key        , name        , score                            , value                                ) => { let top              = null, best = 0; for (const c of old) { const s = score(c); if (s !== null && s !== 0 && (!top || s > best)) { top = c; best = s; } } if (top) out.push({ key, name, score: best, value: value(top, best), id: top.id, at: top.at }); };
+  if (hasDistance(kind)) add("far", "Farthest", (c) => c.meters, (c) => distanceText(c.meters, kind, u));
+  add("long", "Longest", (c) => c.secs, (c) => clock(c.secs));
+  for (const [name, far] of racesOf(kind)) add(name, `Fastest ${name}`, (c) => { const t = timeFor(c, far); return t === null ? null : -t; }, (_, s) => clock(-s));
+  return out;
+}
+/** The record you just set, or null. The first one of its kind isn't a record yet, there was nothing to beat. */
+function newBest(before        , c      , u      )                                                      {
+  const had = bestsOf(before, c.kind, u), now = bestsOf([...before, { ...c, at: Infinity }], c.kind, u).filter((b) => b.id === c.id);
+  // With a distance, taking longer isn't something to celebrate.
+  const timed = !hasDistance(c.kind) || ![...before, c].some((x) => x.meters > 0);
+  const won = now.filter((b) => (b.key !== "long" || timed) && had.some((h) => h.key === b.key && (b.key !== "far" || b.score > h.score + 10)));
+  const b = won.filter((x) => x.score < 0).at(-1) ?? won[0];
+  return b ? { name: b.name, value: b.value, was: had.find((h) => h.key === b.key) .value } : null;
+}
+/** People call it speed on a bike and pace everywhere else. */
+const paceName = (kind            ) => (rides(kind) ? "Speed" : "Pace");
+/** What the coach says about one kind of cardio. It only says what your own numbers say. */
+function cardioCoach(kind            , log        , u      )         {
+  const list = [...log].sort((a, b) => b.at - a.at), last = list[0];
+  if (!last) return "First time here. Start easy and see how long feels good.";
+  const t = clock(last.secs);
+  if (hasDistance(kind) && last.meters > 0) {
+    const best = Math.min(...list.flatMap((c) => timeFor(c, last.meters) ?? [])), did = `Last time you did ${distanceText(last.meters, kind, u)} in ${t}`;
+    if (best < last.secs) return `${did}. Your best for that distance is ${clock(best)}.`;
+    return list.length > 1 ? `${did}. That's your best for that distance.` : `${did}. Beat ${t}, or go farther.`;
+  }
+  const most = Math.max(...list.map((c) => c.secs));
+  return most > last.secs ? `Last time you did ${t}. Your longest is ${clock(most)}.` : `Last time you did ${t}. Go longer for a new record.`;
+}
+/** Minutes of cardio on each day of this week, Monday first. */
+function weekMinutes(log                               , now = Date.now())           {
+  const d = new Date(now), today = (d.getDay() + 6) % 7, start = (n        ) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - today + n).getTime();
+  return Array.from({ length: 7 }, (_, n) => log.reduce((a, c) => a + (c.at >= start(n) && c.at < start(n + 1) ? c.secs / 60 : 0), 0));
+}
+
+                                                                  
+const run = (k                   ) => !k || k === "run" || k === "treadmill";
+/** Two records of one thing: they share more than half of the shorter one's time. A run inside a long walk is not the walk, so different kinds have to share more than half of the longer one. */
+const same = (a      , b      ) => Math.min(a.at + a.secs * 1000, b.at + b.secs * 1000) - Math.max(a.at, b.at) > (a.kind === b.kind || (run(a.kind) && run(b.kind)) ? Math.min : Math.max)(a.secs, b.secs) * 500;
+const rank = (f       ) => (f.meters > 0 ? 0 : 2) + (/strava/i.test(f.app) ? 1 : 0); // the watch's own record beats Strava's copy of it
+/** What to save: new ones, and saved ones whose distance came later. One sent by both Garmin and Strava counts once, and so does one you also typed in.
+ * have = everything saved, with the ones you removed, so those never come back. A kind you picked yourself stays; an empty one is from before the app knew other kinds. */
+function mergeCardio(have                                                                         , found         )                                                         {
+  const all = have.filter((r) => !r.deleted || r.id.startsWith("run:")).map((r) => ({ ...r })), out = new Map                              (), unsure = new Set(all.filter((r) => !r.kind).map((r) => r.id));
+  const real = found.filter((f) => f.id && f.at > 0 && f.secs >= 1 && f.secs < 172800 && f.meters >= 0 && f.meters < 1e6);
+  for (const f of real.sort((a, b) => rank(a) - rank(b) || a.at - b.at)) {
+    const r = { id: `run:${f.id}`, at: Math.round(f.at), secs: Math.round(f.secs), meters: hasDistance(f.kind) ? Math.round(f.meters) : 0, source: sourceName(f.app, f.name), kind: f.kind, workout_id: null, deleted: 0 };
+    const mine = all.find((x) => x.id === r.id) ?? all.find((x) => same(x, r));
+    if (!mine) { all.push(r); out.set(r.id, r); unsure.add(r.id); continue; }
+    if (mine.deleted) continue;
+    const farther = r.meters > 0 && hasDistance(mine.kind ?? "run") && (mine.id === r.id ? mine.meters !== r.meters || mine.secs !== r.secs : !mine.meters);
+    // Only one of two apps may know it was a treadmill or an indoor bike.
+    const surer = unsure.has(mine.id) && (!mine.kind || (mine.kind === "run" && r.kind === "treadmill") || (mine.kind === "bike" && r.kind === "spin"));
+    if (farther) { mine.meters = r.meters; mine.secs = r.secs; }
+    if (surer) mine.kind = r.kind;
+    if (farther || surer) out.set(mine.id, mine);
+  }
+  return [...out.values()].map(({ deleted: _, ...r }) => r);
+}
+
+// ---- straight from a Garmin watch, through the Hook Grip add-on on it (see watch/after-run)
+/** Heart rate while you moved: seconds since the start, and beats a minute. */
+                                                   
+const SPORTS                             = { 1: "run", 2: "bike", 5: "swim", 11: "walk", 15: "row", 17: "hike", 47: "bag" }, INSIDE                             = { 1: "treadmill", 45: "treadmill", 5: "spin", 6: "spin", 14: "row", 15: "elliptical", 16: "stairs" }; // Garmin's own numbers
+const nums = (x         ) => (Array.isArray(x) ? x.map(Number) : []);
+/** What the watch sent, or null if it isn't cardio, like lifting you also timed on the watch. */
+function fromWatch(m                                )                                               {
+  if (!m || m.k !== "saved") return null;
+  const id = Number(m.id), secs = Number(m.secs), meters = Number(m.m) || 0, kind = INSIDE[Number(m.sub)] ?? SPORTS[Number(m.sport)];
+  if (!kind || !(id > 1e9) || !(secs >= 1)) return null;
+  const at = nums(m.at), hr = nums(m.hr), ok = hr.map((v, i) => v > 25 && v < 250 && at[i] >= 0).map((good, i) => (good ? i : -1)).filter((i) => i >= 0);
+  return { found: { id: `ciq:${id}`, at: id * 1000, secs, meters, app: "garmin", name: "Garmin", kind }, heart: ok.length > 1 ? { at: ok.map((i) => at[i]), hr: ok.map((i) => hr[i]) } : null };
+}
+/** The saved one this belongs to. It may have come from Apple Health first, under another id. */
+const savedAs =                                  (have     , f       ) => have.find((x) => x.id === `run:${f.id}`) ?? have.find((x) => same(x, f));
+/** Heart rate from the phone's health app: time, beats a minute, and which app measured it. */
+                                                                  
+const MOST = 240;
+/** The heart rate of one run or ride out of everything measured in that time. Two watches at once would zigzag, so it takes one: the app that recorded it, or else the one that measured most. */
+function heartOf(b       , f                                    )               {
+  const by = new Map                                      ();
+  b.at.forEach((t, i) => { const at = (t - f.at) / 1000, hr = b.hr[i]; if (at >= 0 && at <= f.secs && hr > 25 && hr < 250) by.set(b.app[i], [...(by.get(b.app[i]) ?? []), { at, hr }]); });
+  const own = by.get(f.app), best = own && own.length > 2 ? own : [...by.values()].sort((x, y) => y.length - x.length)[0];
+  if (!best || best.length < 3) return null;
+  best.sort((x, y) => x.at - y.at);
+  // A watch can measure every second. The chart needs far fewer, so each point is the average of the ones around it.
+  const n = Math.min(MOST, best.length), out        = { at: [], hr: [] };
+  for (let i = 0; i < n; i++) { const some = best.slice(Math.floor((i * best.length) / n), Math.floor(((i + 1) * best.length) / n)); out.at.push(Math.round(some[some.length >> 1].at)); out.hr.push(Math.round(some.reduce((a, x) => a + x.hr, 0) / some.length)); }
+  return out;
+}
+/** A run from the add-on on the run screen: a part every 5 minutes, and one last message at the end. whole = every part is here. */
+function fromParts(all                           )                                                               {
+  const end = all.find((m) => m.k === "end"), base = end ? fromWatch({ ...end, k: "saved", at: [], hr: [] }) : null; if (!end || !base) return null;
+  const beats        = { at: [], hr: [], app: [] }, got = new Set        ();
+  for (const p of all) if (p.k === "part") { got.add(Number(p.n)); nums(p.hr).forEach((v, i) => { beats.at.push(base.found.at + (Number(p.from) + i * (Number(p.step) || 5)) * 1000); beats.hr.push(v); beats.app.push(base.found.app); }); }
+  return { found: base.found, heart: heartOf(beats, base.found), whole: got.size >= Number(end.parts) };
+}
+const heartStats = (h       ) => ({ avg: Math.round(h.hr.reduce((a, v) => a + v, 0) / h.hr.length), max: Math.max(...h.hr) });
+
+Object.assign(E, { sourceName, hasDistance, distanceUnit, distance, toMeters, distanceText, decimals, paceOf, paceText, cardioText, bestsOf, newBest, paceName, cardioCoach, weekMinutes, mergeCardio, fromWatch, savedAs, heartOf, fromParts, heartStats }); })();
+(() => { const { cleanMinis, readMyo, exerciseById, MUSCLES, readParts } = E;
+// A workout one person sends another: the exercises, and the exact weights and reps when it was really done.
+
+                                          
+
+
+/** One finished set, kept short: kg, reps, 1 for a warmup, 1 for a PR, then the mini-sets if it was a myo-rep set. Older versions of the app skip that last part. */
+                                                                                             
+const tail = (minis           )                  => (minis?.length ? [minis] : []);
+/** ran = finished cardio: seconds and meters. */
+                                                                                                                       
+/** id and on are missing in files from before weights and reps were sent. on = when it was done. by = who sent it, if they gave a name. */
+                                                                                                                                                                     
+                                                                                                                                                 
+
+/** A person's name, safe to show: one line, no invisible characters that flip text around, and not too long. */
+const cleanName = (x         ) => (typeof x === "string" ? [...x.replace(/[\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g, "").replace(/[\s\u0000-\u001f\u007f-\u009f]+/g, " ").trim()].slice(0, 30).join("").trim() : "");
+/** Puts shared workouts under whoever sent them. The order stays the same, and ones with no name go last. */
+function bySender                                   (sent     )                               {
+  const groups = new Map                                    ();
+  for (const s of sent) { const k = s.data.by?.toLowerCase() ?? "", g = groups.get(k); if (g) g.list.push(s); else groups.set(k, { by: s.data.by, list: [s] }); }
+  return [...groups.values()].sort((a, b) => Number(!a.by) - Number(!b.by));
+}
+function packWorkout(w                                                                                                                                                                                                     )                {
+  const done = (w.sets ?? []).filter((s) => s.done_at);
+  const items = w.items.map(({ exerciseId, sets })             => { const kind = exerciseById(exerciseId)?.cardio, ran = kind ? (w.cardio ?? []).filter((c) => c.kind === kind).map((c)                   => [c.secs, c.meters]) : []; if (ran.length) return { exerciseId, sets, ran }; const did = done.filter((s) => s.exercise_id === exerciseId).map((s)          => [s.weight, s.reps, s.warmup ? 1 : 0, s.pr ? 1 : 0, ...tail(readMyo(s.myo)?.minis)]); return did.length ? { exerciseId, sets, did } : { exerciseId, sets }; });
+  return { app: "overload", v: 1, kind: "workout", id: w.id, ...(items.some((i) => i.did || i.ran) ? { on: w.on } : {}), ...(cleanName(w.by) ? { by: cleanName(w.by) } : {}), name: w.name, items, custom: w.custom };
+}
+const GEAR              = ["Barbell", "Dumbbell", "Cable", "Machine", "Bodyweight", "Kettlebell"];
+const list = (x         , most        )        => (Array.isArray(x) ? x.slice(0, most) : []);
+const inside = (x         , low        , high        ) => typeof x === "number" && Number.isFinite(x) && x >= low && x <= high;
+const parts = (x         ) => list(x, 20).filter((m)              => typeof m === "string" && Object.hasOwn(MUSCLES, m));
+/** A file can come from anyone, so only what the app understands is kept. */
+function readWorkout(d     )                {
+  if (d?.app !== "overload" || d.kind !== "workout" || typeof d.name !== "string") throw new Error("not ours");
+  if (d.v !== 1) throw new Error("newer");
+  const items = list(d.items, 60).filter((i) => typeof i?.exerciseId === "string" && i.exerciseId.length < 80).map((i)             => {
+    const did = list(i.did, 40).filter((s) => Array.isArray(s) && inside(s[0], 0, 1500) && inside(s[1], 1, 5000)).map((s)          => [s[0], Math.round(s[1]), s[2] ? 1 : 0, s[3] ? 1 : 0, ...tail(cleanMinis(s[4]))]);
+    const ran = list(i.ran, 40).filter((r) => Array.isArray(r) && inside(r[0], 1, 172800) && inside(r[1], 0, 1e6)).map((r)                   => [Math.round(r[0]), r[1]]);
+    return { exerciseId: i.exerciseId, sets: Math.max(1, Math.min(20, Math.round(Number(i.sets) || 3))), ...(did.length ? { did } : {}), ...(ran.length ? { ran } : {}) };
+  });
+  if (!items.length) throw new Error("not ours");
+  const custom = list(d.custom, 60).filter((e) => typeof e?.id === "string" && typeof e.name === "string" && items.some((i) => i.exerciseId === e.id)).map((e)           => {
+    const primary = parts(e.primary), reps = list(e.reps, 2);
+    return { id: e.id, name: e.name.slice(0, 60), primary: primary.length ? primary : ["chest"], secondary: parts(e.secondary), equipment: GEAR.includes(e.equipment) ? e.equipment : "Machine", step: inside(e.step, 0.5, 50) ? e.step : 5, reps: inside(reps[0], 1, 100) && inside(reps[1], reps[0], 100) ? [reps[0], reps[1]] : [8, 12], cues: list(e.cues, 6).filter((c) => typeof c === "string").map((c) => c.slice(0, 200)), custom: true, ...(e.pair === true ? { pair: true } : {}), ...(readParts(e.parts).length ? { parts: readParts(e.parts) } : {}) };
+  });
+  return { app: "overload", v: 1, kind: "workout", ...(typeof d.id === "string" && /^[\w:-]{4,80}$/.test(d.id) ? { id: d.id } : {}), ...(inside(d.on, 1e12, 1e13) ? { on: d.on } : {}), ...(cleanName(d.by) ? { by: cleanName(d.by) } : {}), name: d.name.trim().slice(0, 60) || "Workout", items, custom };
+}
+const asSets = (did           )           => did.map(([weight, reps, , , minis]) => ({ weight, reps, ...(minis ? { minis } : {}) }));
+
+Object.assign(E, { cleanName, bySender, packWorkout, readWorkout, asSets }); })();
+(() => { const { cardioText, converted, repsText, weightText, exerciseById, weighs, readWorkout } = E;
+// A shared workout as plain words. The app's own page and the preview you see in Messages both read it from here, so they always match.
+
+
+
+
+
+/** no = "W" for a warmup, "1", "2" and so on, or nothing for cardio. other = the same weight in the other unit. */
+                                                                                               
+function sharedRows(i            , unit      , far       = unit)              {
+  let n = 0;
+  const ran = (i.ran ?? []).map(([secs, meters])            => { const what = cardioText({ kind: exerciseById(i.exerciseId)?.cardio ?? "run", secs, meters }, far); return { no: "", what, other: "", pr: false, said: what }; });
+  return [...ran, ...(i.did ?? []).map(([kg, reps, warm, pr, minis])            => {
+    const no = warm ? "W" : String(++n), count = repsText({ reps, minis }), what = kg > 0 ? `${weightText(kg, unit)} x ${count}` : `${count} ${reps === 1 && !minis ? "rep" : "reps"}`;
+    return { no, what, other: kg > 0 ? converted(kg, unit) : "", pr: !!pr, said: `${warm ? "Warmup" : `Set ${no}`}: ${kg > 0 ? `${weightText(kg, unit)}, ${count} reps` : what}${pr ? ", PR" : ""}` };
+  })];
+}
+const sideNote = (e                                              ) => { const side = e ? weighs(e) : ""; return side === "each side" ? "The weight is for each side" : side ? "The weight of one dumbbell" : ""; };
+
+                                                                                                                                                                                                      
+/** Everything the preview in Messages shows. It never fails, because a file can come from anyone. */
+function previewOf(text        , unit      )          {
+  try {
+    const d = JSON.parse(text);
+    if (d?.app === "overload" && d.kind === "backup") return { kind: "backup" };
+    return previewWorkout(readWorkout(d), unit);
+  } catch (e) { return { kind: String(e).includes("newer") ? "newer" : "broken" }; }
+}
+function previewWorkout(w               , unit      )          {
+  return { kind: "workout", name: w.name, ...(w.by ? { by: w.by } : {}), ...(w.on ? { on: w.on } : {}), items: w.items.map((i) => {
+    const e = exerciseById(i.exerciseId) ?? w.custom.find((c) => c.id === i.exerciseId), rows = sharedRows(i, unit);
+    return { name: e?.name ?? "Exercise", note: sideNote(e), plan: rows.length || e?.cardio ? "" : setCount(i.sets), rows };
+  }) };
+}
+const setCount = (n        ) => `${n} ${n === 1 ? "set" : "sets"}`;
+/** The picture on the link in Messages: the workout's name, who sent it, and the best set of its first few exercises. */
+                                                                                                                                      
+function cardOf(w               , unitFor                              , far      )           {
+  const FIT = 4, all = w.items.map((i) => {
+    const e = exerciseById(i.exerciseId) ?? w.custom.find((c) => c.id === i.exerciseId), sets = i.did ?? [], work = sets.filter((s) => !s[2]);
+    const top = (work.length ? work : sets).reduce                ((a, s) => (!a || s[0] > a[0] || (s[0] === a[0] && s[1] > a[1]) ? s : a), null);
+    return { what: e?.name ?? "Exercise", best: i.ran || top ? sharedRows(i.ran ? { ...i, did: [], ran: [i.ran[0]] } : { ...i, did: [[top [0], top [1], 0, 0]] }, unitFor(i.exerciseId), far)[0].what.split(", ").slice(0, 2).join(", ") : e?.cardio ? "" : setCount(i.sets) };
+  });
+  // One line for "and 1 more" would take as much room as the exercise itself.
+  const shown = all.length <= FIT + 1 ? all : all.slice(0, FIT);
+  return { title: w.by ? `${w.name} from ${w.by}` : w.name, name: w.name, by: w.by ?? "", on: w.on ?? 0, lines: shown, more: all.length > shown.length ? `and ${all.length - shown.length} more` : "" };
+}
+/** Android has no way to put a picture on a link, so the same things go in the message as words. The link is last, because phones only make a card of a link at the start or the end. */
+const cardText = (c          , link        ) => [c.title, ...c.lines.map((l) => (l.best ? `${l.what}: ${l.best}` : l.what)), c.more, link].filter(Boolean).join("\n");
+
+Object.assign(E, { sharedRows, sideNote, previewOf, previewWorkout, cardOf, cardText }); })();
+(() => { const { cleanMinis, fromUnit, toUnit, exerciseById, MUSCLES, readParts, readWorkout } = E;
+// A shared workout squeezed into a web link, so a friend can tap it in Messages and it opens in the app. Everything sits after the #,
+// which phones and browsers never send to a website, so nobody but the two of you gets it. There is no server.
+
+
+
+
+const SITE = "bezelworkssupport-lang.github.io";
+const LINK = `https://${SITE}/w/`;
+/** Longer links than this can get cut off on the way, so a workout that big goes as a file. */
+const MOST = 2000;
+const V = "1", NONE = "_";
+
+// Only letters, digits, "-", "_" and "." are used. Every messaging app keeps those as they are.
+const text = (s        ) => (s ? [...s].map((c) => (/[A-Za-z0-9]/.test(c) ? c : c === " " ? "_" : `-${c.codePointAt(0) .toString(16)}-`)).join("") : NONE);
+const words = (t        ) => (t === NONE ? "" : t.replace(/-([0-9a-f]{1,6})-|_/g, (_, c) => (c ? String.fromCodePoint(Math.min(parseInt(c, 16), 0x10ffff)) : " ")));
+// The app's own IDs are 32 hex digits with four dashes in fixed places, so the dashes can stay home.
+const idText = (id        ) => text(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id) ? id.replace(/-/g, "") : id);
+const idWords = (t        ) => words(t).replace(/^([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12})$/, "$1-$2-$3-$4-$5");
+// Exercise names in the app look like "bench-press". Ones you made have a long made-up ID, and get a "_" in front.
+const nameId = (id        ) => (exerciseById(id) && /^[a-z0-9-]+$/.test(id) ? id : `_${idText(id)}`);
+const idOf = (t        ) => (t[0] === "_" ? idWords(t.slice(1)) : t);
+const num = (n        ) => String(n).replace(".", "_"), read = (s        ) => Number(s.replace("_", "."));
+const isRound = (n        ) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6;
+/** The weight the way it was typed, so 315 lb stays "315l" and comes back exactly. */
+const weight = (kg        ) => { if (!kg) return "0k"; const lb = toUnit(kg, "lb"); return isRound(kg) ? `${num(Math.round(kg * 100) / 100)}k` : isRound(lb) ? `${num(Math.round(lb * 100) / 100)}l` : `${num(Number(kg.toFixed(4)))}k`; };
+const setText = ([kg, reps, warm, pr, minis]         ) => `${warm ? "w" : ""}${weight(kg)}${reps}${pr ? "p" : ""}${minis?.length ? `m${minis.join("_")}` : ""}`;
+const SET = /^(w?)(\d+(?:_\d+)?)([lk])(\d+)(p?)(?:m(\d+(?:_\d+)*))?(?:x(\d+))?$/, RAN = /^r(\d+)s(\d+(?:_\d+)?)$/;
+function itemText({ sets, did = [], ran = [] }            ) {
+  const out           = [String(sets), ...ran.map(([s, m]) => `r${s}s${num(Number(m.toFixed(1)))}`)]; let same = 0;
+  did.map(setText).forEach((s, i, all) => { same++; if (s !== all[i + 1]) { out.push(same > 1 ? `${s}x${same}` : s); same = 0; } });
+  return out.join("-");
+}
+function readItem(id        , t        )             {
+  const [sets, ...rest] = t.split("-"), did            = [], ran                     = [];
+  for (const p of rest) {
+    const r = RAN.exec(p), s = SET.exec(p);
+    if (r) ran.push([Number(r[1]), read(r[2])]);
+    else if (s) { const one          = [fromUnit(read(s[2]), s[3] === "l" ? "lb" : "kg"), Number(s[4]), s[1] ? 1 : 0, s[5] ? 1 : 0]; if (s[6]) one.push(cleanMinis(s[6].split("_").map(Number))); for (let n = Math.min(40, Number(s[7] ?? 1)); n > 0; n--) did.push([...one]); }
+    else throw new Error("cut off");
+  }
+  return { exerciseId: id, sets: Number(sets), ...(did.length ? { did } : {}), ...(ran.length ? { ran } : {}) };
+}
+const GEAR              = ["Barbell", "Dumbbell", "Cable", "Machine", "Bodyweight", "Kettlebell"];
+// A list starts with how many things are in it.
+const many = (x                   ) => [String(x.length), ...x.map(text)];
+const customText = (e          ) => [idText(e.id), text(e.name), `${GEAR.indexOf(e.equipment)}${e.pair ? "p" : ""}`, `${num(e.step)}-${e.reps[0]}-${e.reps[1]}`, ...many(e.primary), ...many(e.secondary), ...many(e.parts ?? []), ...many(e.cues)];
+function readCustom(next              )           {
+  const list = () => Array.from({ length: Math.min(40, Number(next())) }, () => words(next())), muscles = () => list().filter((m)              => Object.hasOwn(MUSCLES, m));
+  const id = idWords(next()), name = words(next()), gear = next(), [step, low, high] = next().split("-").map(read), primary = muscles(), secondary = muscles(), parts = readParts(list());
+  return { id, name, primary, secondary, equipment: GEAR[parseInt(gear, 10)], step, reps: [low, high], cues: list(), custom: true, ...(gear.endsWith("p") ? { pair: true } : {}), ...(parts.length ? { parts } : {}) };
+}
+/** Catches a link that lost its end on the way, so nobody gets half a workout. */
+const check = (s        ) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+
+/** The link for a workout, or nothing if it's too long for one. */
+function linkFor(w               )                {
+  const body = [V, w.id ? idText(w.id) : NONE, w.on ? Math.round(w.on).toString(36) : NONE, text(w.by ?? ""), text(w.name), String(w.items.length), ...w.items.flatMap((i) => [nameId(i.exerciseId), itemText(i)]), ...w.custom.flatMap(customText)].join(".");
+  const link = `${LINK}#${body}.${check(body)}`; return link.length > MOST ? null : link;
+}
+/** Finds the workout in a link that opened the app. Also works on the page's own "Open in Hook Grip" button. */
+function linkPart(path        )                { const m = new RegExp(`^(?:https?://${SITE.replace(/\./g, "\\.")}|overload:/)/w/?(?:#(.*))?$`, "i").exec(path); return m ? (m[1] ?? "") : null; }
+/** Reads what linkFor made. A link can come from anyone, so it goes through the same checks as a file. */
+function readLink(part        )                {
+  const t = part.trim().split("."), sum = t.pop();
+  if (/^\d+$/.test(t[0]) && Number(t[0]) > Number(V)) throw new Error("newer");
+  if (t[0] !== V || t.length < 8 || check(t.join(".")) !== sum) throw new Error("cut off");
+  const items               = [], custom             = []; let at = 6;
+  const next = () => { if (at >= t.length) throw new Error("cut off"); return t[at++]; };
+  for (let n = Number(t[5]); n > 0; n--) items.push(readItem(idOf(next()), next()));
+  while (at < t.length) custom.push(readCustom(next));
+  return readWorkout({ app: "overload", v: 1, kind: "workout", ...(t[1] !== NONE ? { id: idWords(t[1]) } : {}), ...(t[2] !== NONE ? { on: parseInt(t[2], 36) } : {}), by: words(t[3]), name: words(t[4]), items, custom });
+}
+
+Object.assign(E, { LINK, linkFor, linkPart, readLink }); })();
+const at = (id) => document.getElementById(id), make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+function show() {
+  const part = location.hash.slice(1), unit = /-(US|LR|MM)\b/i.test(navigator.language) || navigator.language === "en" ? "lb" : "kg";
+  let w = { kind: "none" }; if (part) try { w = E.previewWorkout(E.readLink(part), unit); } catch (e) { w = { kind: String(e).includes("newer") ? "newer" : "cut" }; }
+  const good = w.kind === "workout"; at("list").replaceChildren(); at("open").hidden = !good; at("get").hidden = false;
+  at("name").textContent = good ? w.name : w.kind === "none" ? "Hook Grip" : "Can't show this one";
+  at("about").textContent = good ? [w.by ? `From ${w.by}` : "", w.on ? `Done ${new Date(w.on).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}` : "A plan, so it has no weights yet"].filter(Boolean).join(". ") : w.kind === "none" ? "Workouts that friends send you open here." : w.kind === "newer" ? "It was made with a newer version of Hook Grip. Try again later." : "Part of the link got lost on the way. Ask for it to be sent again.";
+  if (!good) return;
+  document.title = w.by ? `${w.name} from ${w.by}` : w.name; at("open").href = `overload://w/#${part}`;
+  for (const i of w.items) {
+    const card = make("section"), top = make("div", "top"), name = make("div"), rows = make("ul");
+    name.append(make("h2", "", i.name)); if (i.note) name.append(make("p", "note", i.note)); top.append(name); if (i.plan) top.append(make("span", "plan", i.plan));
+    for (const r of i.rows) { const li = make("li"), what = make("span", "what", r.what); if (r.pr) what.append(make("span", "pr", "PR")); if (r.no) li.append(make("span", "no", r.no)); li.append(what); if (r.other) li.append(make("span", "other", r.other)); rows.append(li); }
+    card.append(top, rows); at("list").append(card);
+  }
+}
+addEventListener("hashchange", show); show();
+})();</script>
+</body>
+</html>
