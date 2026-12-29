@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "KU2Y86B2TA.com.ottok.overload"
+        ],
+        "components": [
+          {
+            "/": "/w/*",
+            "comment": "A shared workout"
+          }
+        ]
+      }
+    ]
+  }
+}
